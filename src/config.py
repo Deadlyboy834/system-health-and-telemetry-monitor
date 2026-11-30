@@ -1,16 +1,33 @@
-from typing import Final, Any
+from typing import Final, Any, TypedDict
 from src.utils.file_io import get_config
 
 CONFIG_DICT: dict[str, Any] = get_config()
 
-class Telemetry:
+class TelemetryConfig:
     TELEMETRY_DICT: Final[dict[str, Any]] = CONFIG_DICT["telemetry"]
 
     UPDATE_FREQUENCY: Final[float | int] = TELEMETRY_DICT["update_frequency"]        # seconds
     UI_REFRESH_FREQUENCY: Final[float | int] = TELEMETRY_DICT["ui_refresh_frequency"]   # refreshes per second
-    HEADERS: Final[dict[str, str]] = TELEMETRY_DICT["headers"]
-    SYSTEM_HEADERS: Final[list[str]] = list[str](HEADERS.keys())
-    USER_HEADERS: Final[list[str]] = list[str](HEADERS.values())
+
+    class HeaderConfig(TypedDict):
+        label: str
+        log: bool
+        user: bool
+
+    FIELDS: Final[dict[str, HeaderConfig]] = TELEMETRY_DICT["fields"]
+    SYSTEM_HEADERS: Final[list[str]] = list[str](FIELDS.keys())
+
+    USER_HEADERS: Final[list[str]] = [
+        field["label"]
+        for field in FIELDS.values()
+        if field["user"]
+    ]
+
+    LOGS_HEADERS: Final[list[str]] = [
+        key
+        for key, field in FIELDS.items()
+        if field["log"]
+    ]
 
 class ResourceUsageLevels:
     USAGE_LEVELS_DICT: Final[dict[str, str]] = CONFIG_DICT["resource_usage_levels"]

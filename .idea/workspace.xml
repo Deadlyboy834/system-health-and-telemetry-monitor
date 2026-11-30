@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Restructured classifier module to fit telemetry &amp; cli modules">
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Patched timestamps not logging. Changed internal system's headers to match dataclass' headers. Patched first cpu percentage being 0.0 by initializing it.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/telemetry/system_telemetry_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/telemetry/system_telemetry_manager.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ui/cli.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/cli.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils/file_io.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/file_io.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,61 +42,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6752149035893898E-23" />
-      <entry key="MS500" value="2.7849622397425655E-5" />
-      <entry key="S2" value="0.09165706102142958" />
-      <entry key="S5" value="1.2235510849839757" />
-      <entry key="S10" value="3.891227916543892" />
-      <entry key="S30" value="9.291433049499863" />
-      <entry key="S60" value="13.64169169873816" />
-      <entry key="M2" value="20.275123730508774" />
-      <entry key="M5" value="35.46276669109287" />
-      <entry key="M10" value="63.63590584985419" />
-      <entry key="M15" value="93.89948633761877" />
-      <entry key="M30" value="179.87028017162973" />
-      <entry key="H1" value="339.75995198552465" />
-      <entry key="H2" value="666.8232190521135" />
-      <entry key="H4" value="1203.4875967156358" />
-      <entry key="D1" value="2423.394914585736" />
-      <entry key="W1" value="2790.832935557065" />
+      <entry key="MS100" value="1.0000000000000004" />
+      <entry key="MS500" value="1.0011771640765328" />
+      <entry key="S2" value="1.3060531571553557" />
+      <entry key="S5" value="1.9425356550710133" />
+      <entry key="S10" value="2.372642167040233" />
+      <entry key="S30" value="2.7781419933527656" />
+      <entry key="S60" value="3.074107621477909" />
+      <entry key="M2" value="4.073229858607709" />
+      <entry key="M5" value="10.057037296799066" />
+      <entry key="M10" value="27.64610866697993" />
+      <entry key="M15" value="50.116810112887165" />
+      <entry key="M30" value="129.2615949163048" />
+      <entry key="H1" value="297.2515177028393" />
+      <entry key="H2" value="631.9501644522035" />
+      <entry key="H4" value="1205.964102631825" />
+      <entry key="D1" value="2673.306408761584" />
+      <entry key="W1" value="3150.8791985719035" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000000346" />
-      <entry key="MS500" value="1.0020332453079768" />
-      <entry key="S2" value="1.212347642945303" />
-      <entry key="S5" value="1.538045468602255" />
-      <entry key="S10" value="1.7335345278275915" />
-      <entry key="S30" value="1.9373528117901753" />
-      <entry key="S60" value="2.211966921789243" />
-      <entry key="M2" value="2.813245054405997" />
-      <entry key="M5" value="5.20743167509101" />
-      <entry key="M10" value="11.041088326603516" />
-      <entry key="M15" value="17.792125387558055" />
-      <entry key="M30" value="37.02748730815912" />
-      <entry key="H1" value="69.6855773055981" />
-      <entry key="H2" value="129.9532260346022" />
-      <entry key="H4" value="220.66176795981164" />
-      <entry key="D1" value="412.72443065303753" />
-      <entry key="W1" value="468.68224647312996" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.402126110498524E-133" />
+      <entry key="S2" value="7.637260460815805E-34" />
+      <entry key="S5" value="5.6646755571592514E-14" />
+      <entry key="S10" value="2.3800592172506912E-7" />
+      <entry key="S30" value="0.006306138547644932" />
+      <entry key="S60" value="0.10062534107265314" />
+      <entry key="M2" value="0.624590405185538" />
+      <entry key="M5" value="2.950870496645564" />
+      <entry key="M10" value="7.170896292812267" />
+      <entry key="M15" value="11.543813041312474" />
+      <entry key="M30" value="25.892743479181522" />
+      <entry key="H1" value="56.906088481708814" />
+      <entry key="H2" value="118.3946003337315" />
+      <entry key="H4" value="218.03127504282043" />
+      <entry key="D1" value="455.45160199877506" />
+      <entry key="W1" value="530.0242548351433" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="9.130743884971154E-14" />
-      <entry key="MS500" value="0.0032422662096550097" />
-      <entry key="S2" value="0.47969280855014834" />
-      <entry key="S5" value="2.2577452447877864" />
-      <entry key="S10" value="5.3276621883134165" />
-      <entry key="S30" value="11.113143457661552" />
-      <entry key="S60" value="15.778324658141688" />
-      <entry key="M2" value="23.03140967951368" />
-      <entry key="M5" value="40.62751544581963" />
-      <entry key="M10" value="74.63576229737144" />
-      <entry key="M15" value="111.6490017445617" />
-      <entry key="M30" value="216.85388818447666" />
-      <entry key="H1" value="409.40285562348265" />
-      <entry key="H2" value="796.7348856830164" />
-      <entry key="H4" value="1424.112878247964" />
-      <entry key="D1" value="2836.107629791098" />
-      <entry key="W1" value="3259.513272720906" />
+      <entry key="MS100" value="0.13121458545288378" />
+      <entry key="MS500" value="0.6673548258555324" />
+      <entry key="S2" value="1.2088569629406372" />
+      <entry key="S5" value="1.9019474487528696" />
+      <entry key="S10" value="2.351967244578138" />
+      <entry key="S30" value="2.777085337919081" />
+      <entry key="S60" value="3.168541364958431" />
+      <entry key="M2" value="4.688750856391929" />
+      <entry key="M5" value="12.992526107879538" />
+      <entry key="M10" value="34.795300869138494" />
+      <entry key="M15" value="61.634736345647624" />
+      <entry key="M30" value="155.1213536009934" />
+      <entry key="H1" value="354.11996590461524" />
+      <entry key="H2" value="750.3052085452144" />
+      <entry key="H4" value="1423.9585122638205" />
+      <entry key="D1" value="3128.7449604711383" />
+      <entry key="W1" value="3680.9012771022913" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -125,7 +129,7 @@
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
     "run.code.analysis.last.selected.profile": "aDefault",
-    "settings.editor.selected.configurable": "preferences.toDoOptions"
+    "settings.editor.selected.configurable": "editor.preferences.import"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -188,7 +192,7 @@
       <workItem from="1795097855887" duration="9104000" />
       <workItem from="1795184483096" duration="4721000" />
       <workItem from="1796048474107" duration="168000" />
-      <workItem from="1796048719287" duration="1232000" />
+      <workItem from="1796048719287" duration="7617000" />
     </task>
     <task id="LOCAL-00001" summary="Added ResourceUsageLevels constants &amp; the levels thresholds into constants.py">
       <option name="closed" value="true" />
@@ -310,7 +314,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795194664964</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Patched timestamps not logging. Changed internal system's headers to match dataclass' headers. Patched first cpu percentage being 0.0 by initializing it.">
+      <option name="closed" value="true" />
+      <created>1796050127415</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1796050127415</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -343,9 +355,10 @@
     <MESSAGE value="Added a system status classifier. Still needs thresholds &amp; weights tuning and choose which models to use" />
     <MESSAGE value="Completed System Status classifier" />
     <MESSAGE value="Restructured classifier module to fit telemetry &amp; cli modules" />
-    <option name="LAST_COMMIT_MESSAGE" value="Restructured classifier module to fit telemetry &amp; cli modules" />
+    <MESSAGE value="Patched timestamps not logging. Changed internal system's headers to match dataclass' headers. Patched first cpu percentage being 0.0 by initializing it." />
+    <option name="LAST_COMMIT_MESSAGE" value="Patched timestamps not logging. Changed internal system's headers to match dataclass' headers. Patched first cpu percentage being 0.0 by initializing it." />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796049787521" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
+    <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796056130623" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
   </component>
 </project>

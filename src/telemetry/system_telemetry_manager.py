@@ -1,18 +1,15 @@
 import platform
 import socket
 import time
-from dataclasses import dataclass, field, astuple, asdict
+from dataclasses import dataclass, field, asdict
 from datetime import timedelta, datetime
 from typing import Any
-from src.config import Telemetry
+from src.config import TelemetryConfig
 from src.telemetry.system_health_classifier import classify, get_raw_status_number
 from src.utils.file_io import update_logs
 
 import psutil
 from psutil._ntuples import svmem
-
-# Initializing psutil to avoid the first false readings of 0.0
-psutil.cpu_percent()
 
 @dataclass
 class SystemTelemetry:
@@ -28,8 +25,8 @@ class SystemTelemetry:
     status_number: float | int = field(init=False)
     system_status: str = field(init=False)
 
-    from src.utils.file_io import initialize_headers
-    initialize_headers(Telemetry.SYSTEM_HEADERS)
+    from src.utils.file_io import initialize_logs_headers
+    initialize_logs_headers(TelemetryConfig.LOGS_HEADERS)
 
 def get_updated_telemetry(telemetry_data: SystemTelemetry) -> SystemTelemetry:
     def get_disk_usage_info() -> tuple[float | int, int]:
@@ -52,7 +49,7 @@ def get_updated_telemetry(telemetry_data: SystemTelemetry) -> SystemTelemetry:
     virtual_memory: svmem = psutil.virtual_memory()
     disk_usage_info: tuple[float | int, int] = get_disk_usage_info()
 
-    telemetry_data.cpu_usage_percentage = psutil.cpu_percent()
+    telemetry_data.cpu_usage_percentage = psutil.cpu_percent(TelemetryConfig.UPDATE_FREQUENCY)
     telemetry_data.ram_usage_percentage = virtual_memory.percent
     telemetry_data.disk_usage_percentage = disk_usage_info[0]
     telemetry_data.system_uptime = get_system_uptime()
@@ -74,11 +71,11 @@ def get_updated_telemetry(telemetry_data: SystemTelemetry) -> SystemTelemetry:
 def log_telemetry(telemetry_data: SystemTelemetry) -> None:
     data: dict[str, Any] = asdict(telemetry_data)
     data["timestamp"] = datetime.now()
-    headers: list[str] = list[str](Telemetry.SYSTEM_HEADERS)
+    headers: list[str] = list[str](TelemetryConfig.LOGS_HEADERS)
     new_log_entry: dict[str, Any] = {
         key: value
         for key, value in data.items()
-        if key in headers
+        if key in TelemetryConfig.LOGS_HEADERS
     }
 
     update_logs(new_log_entry, headers=headers)
