@@ -1,6 +1,37 @@
-from rich.table import Table
+from dataclasses import asdict
+from datetime import timedelta
+from typing import Any, Callable
 
+from rich.table import Table
 from src.telemetry.system_telemetry_manager import SystemTelemetry
+from src.config import TelemetryConfig
+
+class TelemetryFormatter:
+    @staticmethod
+    def format_percentage(value: float | int) -> str:
+        return f"{value:.2f}%"
+
+    @staticmethod
+    def format_bytes(value: int) -> str:
+        return f"{value} bytes"
+
+    @staticmethod
+    def format_status_number(value: float | int) -> str:
+        return f"{value:.2f}"
+
+    @staticmethod
+    def format_uptime(value: timedelta) -> str:
+        return str(value)
+
+    TELEMETRY_FORMATTERS: dict[str, Callable] = {
+        "cpu_usage_percentage": format_percentage,
+        "ram_usage_percentage": format_percentage,
+        "disk_usage_percentage": format_percentage,
+        "total_ram": format_bytes,
+        "disk_capacity": format_bytes,
+        "status_number": format_status_number,
+        "system_uptime": format_uptime,
+    }
 
 def get_telemetry_table(telemetry_info: SystemTelemetry, width: int) -> Table:
     table: Table = Table(width=width, show_lines=True).grid(padding=(0, 2), expand=False)
@@ -8,36 +39,17 @@ def get_telemetry_table(telemetry_info: SystemTelemetry, width: int) -> Table:
     table.add_column(justify="left", style="")
     table.add_column(justify="right")
 
-    # TODO: get the keys from the config.py headers instead of hard-code
-    keys: list[str] = [
-        "CPU Usage:",
-        "RAM Usage:",
-        "Disk Usage:",
-        "System Uptime:",
-        "Hostname:",
-        "Operating System:",
-        "CPU Cores:",
-        "Total RAM:",
-        "Disk Capacity:",
-        "Status Number: ",
-        "System Status: "
-    ]
+    telemetry_data: dict[str,Any] = asdict(telemetry_info)
 
-    values: list[str] = [
-        f"{telemetry_info.cpu_usage_percentage:.2f}%",
-        f"{telemetry_info.ram_usage_percentage:.2f}%",
-        f"{telemetry_info.disk_usage_percentage:.2f}%",
-        str(telemetry_info.system_uptime),
-        telemetry_info.system_host_name,
-        telemetry_info.system_os,
-        str(telemetry_info.num_cpu_cores),
-        f"{telemetry_info.total_ram:,} bytes",
-        f"{telemetry_info.disk_capacity:,} bytes",
-        f"{telemetry_info.status_number: .2f}",
-        f"{telemetry_info.system_status}"
-    ]
+    for system_header, values in TelemetryConfig.FIELDS.items():
+        if system_header not in telemetry_data:
+            continue
 
-    for index in range(len(keys)):
-        table.add_row(keys[index], values[index])
+        raw_telemetry_value: Any = telemetry_data[system_header]
+        function: Callable[[Any], str] = TelemetryFormatter.TELEMETRY_FORMATTERS.get(system_header, str)
+
+        value: str = function(raw_telemetry_value)
+        user_header = values["label"]
+        table.add_row(user_header + ":", value)
 
     return table

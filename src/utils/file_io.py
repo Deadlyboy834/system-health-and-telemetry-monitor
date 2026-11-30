@@ -26,7 +26,7 @@ def get_logs() -> list[dict[str, Any]]:
         reader = csv.DictReader[str](file)
         return list[dict[str | Any, str | Any]](reader)
 
-def initialize_headers(headers: Collection[str]) -> None:
+def initialize_logs_headers(headers: Collection[str]) -> None:
     with LOGS.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter[str](file, fieldnames=headers)
         writer.writeheader()
