@@ -1,0 +1,81 @@
+{
+    "warning_thresholds": {
+        "normal": 1,
+        "warning": 2,
+        "critical": 3
+    },
+
+    "resource_usage_levels": {
+        "normal": "NORMAL",
+        "warning": "WARNING",
+        "critical": "CRITICAL"
+    },
+
+    "telemetry": {
+        "update_frequency": 1,
+        "ui_refresh_frequency": 10,
+        "fields": {
+            "cpu_usage_percentage": {
+                "label": "Processor Usage",
+                "log": true,
+                "user": true
+            },
+            "ram_usage_percentage": {
+                "label": "Memory Usage",
+                "log": true,
+                "user": true
+            },
+            "disk_usage_percentage": {
+                "label": "Disk Usage",
+                "log": true,
+                "user": true
+            },
+            "system_uptime": {
+                "label": "System Uptime",
+                "log": true,
+                "user": true
+            },
+            "system_host_name": {
+                "label": "Hostname",
+                "log": true,
+                "user": true
+            },
+            "system_os": {
+                "label": "Operating System",
+                "log": true,
+                "user": true
+            },
+            "num_cpu_cores": {
+                "label": "CPU Cores",
+                "log": true,
+                "user": true
+            },
+            "total_ram": {
+                "label": "Total RAM",
+                "log": true,
+                "user": true
+            },
+            "disk_capacity": {
+                "label": "Disk Capacity",
+                "log": true,
+                "user": true
+            },
+            "status_number": {
+                "label": "Status Number",
+                "log": false,
+                "user": true
+            },
+            "system_status": {
+                "label": "System Status",
+                "log": false,
+                "user": true
+            },
+            "timestamp": {
+                "label": "Timestamp",
+                "log": true,
+                "user": false
+            }
+        },
+        "logs_initialized": false
+    }
+}
