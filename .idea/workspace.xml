@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Patched timestamps not logging. Changed internal system's headers to match dataclass' headers. Patched first cpu percentage being 0.0 by initializing it.">
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Integrate config.json data with telemetry &amp; beautify code styling&#10;&#10;cli.py now uses lists of static methods to format output values. The headers are taken directly from config.py&#10;logging headers now has a dedicated inclusive list. Used to initialize the headers.&#10;Fixed cpu 0.0% initial value by using UI_REFRESH_FREQUENCY in the internal parameter&#10;TelemetryConfig (previously named Telemetry) in config.py now include SYSTEM_HEADERS, USER_HEADERS, and LOGS_HEADERS. Architecture now utilize a nested dictionary to store information about which headers is intended for users or logging, and the users' labels of said headers.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
@@ -42,61 +42,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000004" />
-      <entry key="MS500" value="1.0011771640765328" />
-      <entry key="S2" value="1.3060531571553557" />
-      <entry key="S5" value="1.9425356550710133" />
-      <entry key="S10" value="2.372642167040233" />
-      <entry key="S30" value="2.7781419933527656" />
-      <entry key="S60" value="3.074107621477909" />
-      <entry key="M2" value="4.073229858607709" />
-      <entry key="M5" value="10.057037296799066" />
-      <entry key="M10" value="27.64610866697993" />
-      <entry key="M15" value="50.116810112887165" />
-      <entry key="M30" value="129.2615949163048" />
-      <entry key="H1" value="297.2515177028393" />
-      <entry key="H2" value="631.9501644522035" />
-      <entry key="H4" value="1205.964102631825" />
-      <entry key="D1" value="2673.306408761584" />
-      <entry key="W1" value="3150.8791985719035" />
+      <entry key="MS100" value="1.2493347162432364" />
+      <entry key="MS500" value="2.6054604626860822" />
+      <entry key="S2" value="6.42281429233924" />
+      <entry key="S5" value="12.420484135984152" />
+      <entry key="S10" value="21.35036729034572" />
+      <entry key="S30" value="44.73538522281546" />
+      <entry key="S60" value="68.33079053592144" />
+      <entry key="M2" value="100.34964341128756" />
+      <entry key="M5" value="145.12579486406156" />
+      <entry key="M10" value="180.10822653133226" />
+      <entry key="M15" value="207.96755732162438" />
+      <entry key="M30" value="291.0966569133742" />
+      <entry key="H1" value="460.3591300491755" />
+      <entry key="H2" value="795.7252646280981" />
+      <entry key="H4" value="1371.942816617755" />
+      <entry key="D1" value="2855.2570261936694" />
+      <entry key="W1" value="3340.3590072977654" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.402126110498524E-133" />
-      <entry key="S2" value="7.637260460815805E-34" />
-      <entry key="S5" value="5.6646755571592514E-14" />
-      <entry key="S10" value="2.3800592172506912E-7" />
-      <entry key="S30" value="0.006306138547644932" />
-      <entry key="S60" value="0.10062534107265314" />
-      <entry key="M2" value="0.624590405185538" />
-      <entry key="M5" value="2.950870496645564" />
-      <entry key="M10" value="7.170896292812267" />
-      <entry key="M15" value="11.543813041312474" />
-      <entry key="M30" value="25.892743479181522" />
-      <entry key="H1" value="56.906088481708814" />
-      <entry key="H2" value="118.3946003337315" />
-      <entry key="H4" value="218.03127504282043" />
-      <entry key="D1" value="455.45160199877506" />
-      <entry key="W1" value="530.0242548351433" />
+      <entry key="MS100" value="3.489382692412854E-209" />
+      <entry key="MS500" value="2.0349311530958415E-42" />
+      <entry key="S2" value="3.776916905012857E-11" />
+      <entry key="S5" value="6.774152551898093E-5" />
+      <entry key="S10" value="0.008230816641065914" />
+      <entry key="S30" value="0.2085424156689463" />
+      <entry key="S60" value="0.5316759598048775" />
+      <entry key="M2" value="1.0134933687541259" />
+      <entry key="M5" value="2.5960442694573382" />
+      <entry key="M10" value="6.155030055971202" />
+      <entry key="M15" value="10.19736983158443" />
+      <entry key="M30" value="23.985085870502147" />
+      <entry key="H1" value="54.50918534693404" />
+      <entry key="H2" value="115.76005339556207" />
+      <entry key="H4" value="215.7332101405793" />
+      <entry key="D1" value="455.9453311907449" />
+      <entry key="W1" value="531.7735397843607" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.13121458545288378" />
-      <entry key="MS500" value="0.6673548258555324" />
-      <entry key="S2" value="1.2088569629406372" />
-      <entry key="S5" value="1.9019474487528696" />
-      <entry key="S10" value="2.351967244578138" />
-      <entry key="S30" value="2.777085337919081" />
-      <entry key="S60" value="3.168541364958431" />
-      <entry key="M2" value="4.688750856391929" />
-      <entry key="M5" value="12.992526107879538" />
-      <entry key="M10" value="34.795300869138494" />
-      <entry key="M15" value="61.634736345647624" />
-      <entry key="M30" value="155.1213536009934" />
-      <entry key="H1" value="354.11996590461524" />
-      <entry key="H2" value="750.3052085452144" />
-      <entry key="H4" value="1423.9585122638205" />
-      <entry key="D1" value="3128.7449604711383" />
-      <entry key="W1" value="3680.9012771022913" />
+      <entry key="MS100" value="1.223524256920298" />
+      <entry key="MS500" value="2.5932571979246846" />
+      <entry key="S2" value="6.414684992149753" />
+      <entry key="S5" value="12.41397656581229" />
+      <entry key="S10" value="21.35015498079006" />
+      <entry key="S30" value="44.92579618583737" />
+      <entry key="S60" value="68.84228135929928" />
+      <entry key="M2" value="101.34413157527412" />
+      <entry key="M5" value="147.7042846288091" />
+      <entry key="M10" value="186.24282012009334" />
+      <entry key="M15" value="218.14114504867442" />
+      <entry key="M30" value="315.0509678014954" />
+      <entry key="H1" value="514.8321877597875" />
+      <entry key="H2" value="911.4466099058304" />
+      <entry key="H4" value="1587.6395373103992" />
+      <entry key="D1" value="3311.189291713573" />
+      <entry key="W1" value="3872.1303634419073" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -192,7 +192,7 @@
       <workItem from="1795097855887" duration="9104000" />
       <workItem from="1795184483096" duration="4721000" />
       <workItem from="1796048474107" duration="168000" />
-      <workItem from="1796048719287" duration="7617000" />
+      <workItem from="1796048719287" duration="8033000" />
     </task>
     <task id="LOCAL-00001" summary="Added ResourceUsageLevels constants &amp; the levels thresholds into constants.py">
       <option name="closed" value="true" />
@@ -322,7 +322,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796050127415</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="Integrate config.json data with telemetry &amp; beautify code styling&#10;&#10;cli.py now uses lists of static methods to format output values. The headers are taken directly from config.py&#10;logging headers now has a dedicated inclusive list. Used to initialize the headers.&#10;Fixed cpu 0.0% initial value by using UI_REFRESH_FREQUENCY in the internal parameter&#10;TelemetryConfig (previously named Telemetry) in config.py now include SYSTEM_HEADERS, USER_HEADERS, and LOGS_HEADERS. Architecture now utilize a nested dictionary to store information about which headers is intended for users or logging, and the users' labels of said headers.">
+      <option name="closed" value="true" />
+      <created>1796056754345</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1796056754345</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -356,7 +364,8 @@
     <MESSAGE value="Completed System Status classifier" />
     <MESSAGE value="Restructured classifier module to fit telemetry &amp; cli modules" />
     <MESSAGE value="Patched timestamps not logging. Changed internal system's headers to match dataclass' headers. Patched first cpu percentage being 0.0 by initializing it." />
-    <option name="LAST_COMMIT_MESSAGE" value="Patched timestamps not logging. Changed internal system's headers to match dataclass' headers. Patched first cpu percentage being 0.0 by initializing it." />
+    <MESSAGE value="Integrate config.json data with telemetry &amp; beautify code styling&#10;&#10;cli.py now uses lists of static methods to format output values. The headers are taken directly from config.py&#10;logging headers now has a dedicated inclusive list. Used to initialize the headers.&#10;Fixed cpu 0.0% initial value by using UI_REFRESH_FREQUENCY in the internal parameter&#10;TelemetryConfig (previously named Telemetry) in config.py now include SYSTEM_HEADERS, USER_HEADERS, and LOGS_HEADERS. Architecture now utilize a nested dictionary to store information about which headers is intended for users or logging, and the users' labels of said headers." />
+    <option name="LAST_COMMIT_MESSAGE" value="Integrate config.json data with telemetry &amp; beautify code styling&#10;&#10;cli.py now uses lists of static methods to format output values. The headers are taken directly from config.py&#10;logging headers now has a dedicated inclusive list. Used to initialize the headers.&#10;Fixed cpu 0.0% initial value by using UI_REFRESH_FREQUENCY in the internal parameter&#10;TelemetryConfig (previously named Telemetry) in config.py now include SYSTEM_HEADERS, USER_HEADERS, and LOGS_HEADERS. Architecture now utilize a nested dictionary to store information about which headers is intended for users or logging, and the users' labels of said headers." />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796056130623" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
