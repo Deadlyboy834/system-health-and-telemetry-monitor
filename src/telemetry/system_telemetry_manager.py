@@ -1,15 +1,18 @@
 import platform
 import socket
 import time
-from dataclasses import dataclass, field, astuple
+from dataclasses import dataclass, field, astuple, asdict
 from datetime import timedelta, datetime
 from typing import Any
-from src.config import Telemetry, ResourceUsageLevels, WarningThresholds
+from src.config import Telemetry
 from src.telemetry.system_health_classifier import classify, get_raw_status_number
 from src.utils.file_io import update_logs
 
 import psutil
 from psutil._ntuples import svmem
+
+# Initializing psutil to avoid the first false readings of 0.0
+psutil.cpu_percent()
 
 @dataclass
 class SystemTelemetry:
@@ -69,13 +72,13 @@ def get_updated_telemetry(telemetry_data: SystemTelemetry) -> SystemTelemetry:
     return telemetry_data
 
 def log_telemetry(telemetry_data: SystemTelemetry) -> None:
-    values: list[Any] = [entry for entry in astuple(telemetry_data)]
-    values.append(datetime.now())
+    data: dict[str, Any] = asdict(telemetry_data)
+    data["timestamp"] = datetime.now()
     headers: list[str] = list[str](Telemetry.SYSTEM_HEADERS)
-    new_log_entry: dict[str, Any] = {}
-
-    # NOTE: remove the -2 after finishing classifier
-    for index in range(len(values) - 2):
-        new_log_entry[headers[index]] = values[index]
+    new_log_entry: dict[str, Any] = {
+        key: value
+        for key, value in data.items()
+        if key in headers
+    }
 
     update_logs(new_log_entry, headers=headers)
