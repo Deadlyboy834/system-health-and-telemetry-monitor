@@ -3,7 +3,9 @@ import socket
 import time
 from dataclasses import dataclass, field, asdict
 from datetime import timedelta, datetime
-from typing import Any
+from typing import Any, Callable
+from venv import logger
+
 from src.config import TelemetryConfig
 from src.telemetry.system_health_classifier import classify, get_raw_status_number
 from src.utils.file_io import update_logs
@@ -46,25 +48,40 @@ def get_updated_telemetry(telemetry_data: SystemTelemetry) -> SystemTelemetry:
 
         return timedelta(seconds=int(uptime_seconds))
 
+    def safe_get(function: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+        try:
+            return function(*args, **kwargs)
+        except Exception as error:
+            logger.warning("Failed to execute %s: %s", function.__name__, error)
+            return None
+
     virtual_memory: svmem = psutil.virtual_memory()
     disk_usage_info: tuple[float | int, int] = get_disk_usage_info()
 
-    telemetry_data.cpu_usage_percentage = psutil.cpu_percent(TelemetryConfig.UPDATE_FREQUENCY)
-    telemetry_data.ram_usage_percentage = virtual_memory.percent
-    telemetry_data.disk_usage_percentage = disk_usage_info[0]
-    telemetry_data.system_uptime = get_system_uptime()
-    telemetry_data.system_host_name = socket.gethostname()
-    telemetry_data.system_os = platform.system()
-    telemetry_data.num_cpu_cores = psutil.cpu_count() or -1
-    telemetry_data.total_ram = virtual_memory.total
-    telemetry_data.disk_capacity = disk_usage_info[1]
-    telemetry_data.status_number = get_raw_status_number(
+    telemetry_data.cpu_usage_percentage = safe_get(
+        psutil.cpu_percent,
+        TelemetryConfig.UPDATE_FREQUENCY
+    )
+    telemetry_data.ram_usage_percentage = safe_get(lambda: virtual_memory.percent)
+    telemetry_data.disk_usage_percentage = safe_get(lambda: disk_usage_info[0])
+    telemetry_data.system_uptime = safe_get(get_system_uptime)
+    telemetry_data.system_host_name = safe_get(socket.gethostname)
+    telemetry_data.system_os = safe_get(platform.system)
+    telemetry_data.num_cpu_cores = safe_get(psutil.cpu_count) or -1
+    telemetry_data.total_ram = safe_get(lambda: virtual_memory.total)
+    telemetry_data.disk_capacity = safe_get(lambda: disk_usage_info[1])
+
+    telemetry_data.status_number = safe_get(
+        get_raw_status_number,
         telemetry_data.cpu_usage_percentage,
         telemetry_data.ram_usage_percentage,
         telemetry_data.disk_usage_percentage
     )
 
-    telemetry_data.system_status = classify(telemetry_data.status_number)
+    telemetry_data.system_status = safe_get(
+        classify,
+        telemetry_data.status_number
+    )
 
     return telemetry_data
 
