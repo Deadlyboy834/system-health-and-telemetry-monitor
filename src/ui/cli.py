@@ -1,10 +1,29 @@
 from dataclasses import asdict
 from datetime import timedelta
+from queue import Queue
 from typing import Any, Callable
 
+from rich.layout import Layout
 from rich.table import Table
-from src.telemetry.system_telemetry_manager import SystemTelemetry
+from src.telemetry.system_telemetry_manager import SystemTelemetry, get_updated_telemetry
 from src.config import TelemetryConfig
+
+def cli_output(telemetry_table: Table) -> Layout:
+    output: Layout = Layout()
+
+    output.split_row(
+        Layout(name="telemetry"),
+        Layout(name="cli")
+    )
+
+    output["cli"].split_column(
+        Layout(name="commands"),
+        Layout(name="inputs")
+    )
+
+    output["telemetry"].update(telemetry_table)
+
+    return output
 
 class TelemetryFormatter:
     @staticmethod
@@ -47,7 +66,6 @@ def get_telemetry_table(telemetry_info: SystemTelemetry, width: int) -> Table:
     table.add_column(justify="left")
     table.add_column(justify="right")
 
-    # Human written
     telemetry_data: dict[str,Any] = asdict(telemetry_info)
 
     for system_header, values in TelemetryConfig.FIELDS.items():
@@ -62,3 +80,12 @@ def get_telemetry_table(telemetry_info: SystemTelemetry, width: int) -> Table:
         table.add_row(user_header + ":", value)
 
     return table
+
+def cli_thread(command_queue: Queue) -> None:
+    while True:
+        command: str = input("Command: ")
+
+        command_queue.put(command)
+
+        if command == "exit":
+            break

@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Added safe method to get telemetry to handle errors">
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Fixed Rich Table bug&#10;&#10;Uses the provided width within get_telemetry_table() and actually show lines.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ui/cli.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/cli.py" afterDir="false" />
@@ -39,61 +39,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000135814778635" />
-      <entry key="S2" value="1.0607067184713521" />
-      <entry key="S5" value="1.326057881901983" />
-      <entry key="S10" value="1.5710147826845802" />
-      <entry key="S30" value="1.8321799935953673" />
-      <entry key="S60" value="2.128045915374556" />
-      <entry key="M2" value="4.11284174100026" />
-      <entry key="M5" value="11.675394950834502" />
-      <entry key="M10" value="29.680518968219246" />
-      <entry key="M15" value="56.885029131015905" />
-      <entry key="M30" value="152.12569824125495" />
-      <entry key="H1" value="338.8118344345985" />
-      <entry key="H2" value="689.3137287791684" />
-      <entry key="H4" value="1286.791173544193" />
-      <entry key="D1" value="2883.0947026256886" />
-      <entry key="W1" value="3420.7332466697285" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="4.5522512942705055E-66" />
+      <entry key="S2" value="7.812566844469593E-17" />
+      <entry key="S5" value="6.342595413704764E-7" />
+      <entry key="S10" value="0.0015593287151551896" />
+      <entry key="S30" value="0.34769838866071895" />
+      <entry key="S60" value="1.853435688741582" />
+      <entry key="M2" value="6.860426239721922" />
+      <entry key="M5" value="24.561771820422322" />
+      <entry key="M10" value="50.658867338780944" />
+      <entry key="M15" value="73.9102252439592" />
+      <entry key="M30" value="148.99205196903492" />
+      <entry key="H1" value="317.70514542898604" />
+      <entry key="H2" value="660.5659112836504" />
+      <entry key="H4" value="1265.4748232799843" />
+      <entry key="D1" value="2957.5081404007597" />
+      <entry key="W1" value="3544.574750064684" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="6.040392135337178E-211" />
-      <entry key="S2" value="5.83963461630224E-53" />
-      <entry key="S5" value="3.0658520554437447E-21" />
-      <entry key="S10" value="1.2972998113278408E-10" />
-      <entry key="S30" value="0.0019509389025993548" />
-      <entry key="S60" value="0.13423228905378523" />
-      <entry key="M2" value="1.1455111600255887" />
-      <entry key="M5" value="4.213435754201889" />
-      <entry key="M10" value="6.995550769959644" />
-      <entry key="M15" value="9.37320775201353" />
-      <entry key="M30" value="18.630123952672722" />
-      <entry key="H1" value="44.03653590962972" />
-      <entry key="H2" value="101.79807661823843" />
-      <entry key="H4" value="202.51731997169355" />
-      <entry key="D1" value="459.9466622995526" />
-      <entry key="W1" value="544.0944726466687" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.000000000908584" />
+      <entry key="S5" value="1.000356136207132" />
+      <entry key="S10" value="1.0273654302147188" />
+      <entry key="S30" value="1.580243647045743" />
+      <entry key="S60" value="2.58671972484814" />
+      <entry key="M2" value="4.984554892945028" />
+      <entry key="M5" value="11.681262541615203" />
+      <entry key="M10" value="19.248993528470233" />
+      <entry key="M15" value="24.466937362188784" />
+      <entry key="M30" value="36.1702952682159" />
+      <entry key="H1" value="60.1053080437832" />
+      <entry key="H2" value="115.07338587353952" />
+      <entry key="H4" value="215.78774330616434" />
+      <entry key="D1" value="488.3953205686029" />
+      <entry key="W1" value="580.4721280258166" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.013139006488339289" />
-      <entry key="MS500" value="0.4204557215615107" />
-      <entry key="S2" value="0.8576012135233112" />
-      <entry key="S5" value="1.2243211538673926" />
-      <entry key="S10" value="1.5119651759726607" />
-      <entry key="S30" value="1.8115810266077754" />
-      <entry key="S60" value="2.248107763378185" />
-      <entry key="M2" value="5.2413392284246445" />
-      <entry key="M5" value="15.869449784810634" />
-      <entry key="M10" value="36.65946005506728" />
-      <entry key="M15" value="66.24214013760192" />
-      <entry key="M30" value="170.73614120150668" />
-      <entry key="H1" value="382.82162195231746" />
-      <entry key="H2" value="791.0790484406725" />
-      <entry key="H4" value="1489.2749136055736" />
-      <entry key="D1" value="3343.0283045218953" />
-      <entry key="W1" value="3964.825502424003" />
+      <entry key="MS100" value="3.405135904175792E-4" />
+      <entry key="MS500" value="0.20250086840801146" />
+      <entry key="S2" value="0.6708211130338319" />
+      <entry key="S5" value="0.8526854285519466" />
+      <entry key="S10" value="0.9490639659495107" />
+      <entry key="S30" value="1.872758209595048" />
+      <entry key="S60" value="4.380399931696305" />
+      <entry key="M2" value="11.775004152087247" />
+      <entry key="M5" value="36.16896063816137" />
+      <entry key="M10" value="69.84399119893716" />
+      <entry key="M15" value="98.32241286711518" />
+      <entry key="M30" value="185.121215480741" />
+      <entry key="H1" value="377.77471735883677" />
+      <entry key="H2" value="775.6032696848748" />
+      <entry key="H4" value="1481.2274711670452" />
+      <entry key="D1" value="3445.8897369909423" />
+      <entry key="W1" value="4125.044534320793" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -193,7 +193,7 @@
       <workItem from="1796057687502" duration="481000" />
       <workItem from="1796058208181" duration="305000" />
       <workItem from="1796058525945" duration="309000" />
-      <workItem from="1796134722926" duration="2440000" />
+      <workItem from="1796134722926" duration="4493000" />
     </task>
     <task id="LOCAL-00001" summary="Added ResourceUsageLevels constants &amp; the levels thresholds into constants.py">
       <option name="closed" value="true" />
@@ -355,7 +355,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796057549245</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="Fixed Rich Table bug&#10;&#10;Uses the provided width within get_telemetry_table() and actually show lines.">
+      <option name="closed" value="true" />
+      <created>1796137578000</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1796137578001</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -393,9 +401,10 @@
     <MESSAGE value="Reincluding config.json because of tight coupling" />
     <MESSAGE value="Commiting config.json" />
     <MESSAGE value="Added safe method to get telemetry to handle errors" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added safe method to get telemetry to handle errors" />
+    <MESSAGE value="Fixed Rich Table bug&#10;&#10;Uses the provided width within get_telemetry_table() and actually show lines." />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed Rich Table bug&#10;&#10;Uses the provided width within get_telemetry_table() and actually show lines." />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796136878982" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
+    <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796139328631" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
   </component>
 </project>
