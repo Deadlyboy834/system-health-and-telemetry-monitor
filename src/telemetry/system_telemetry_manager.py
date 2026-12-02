@@ -60,7 +60,7 @@ def get_updated_telemetry(telemetry_data: SystemTelemetry) -> SystemTelemetry:
 
     telemetry_data.cpu_usage_percentage = safe_get(
         psutil.cpu_percent,
-        TelemetryConfig.UPDATE_FREQUENCY
+        TelemetryConfig.DATA_REFRESH_RATE
     )
     telemetry_data.ram_usage_percentage = safe_get(lambda: virtual_memory.percent)
     telemetry_data.disk_usage_percentage = safe_get(lambda: disk_usage_info[0])

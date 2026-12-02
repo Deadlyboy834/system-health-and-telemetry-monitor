@@ -4,9 +4,12 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Getting Command List is semi-functional. Stills need to beautify &amp; dynamic printing">
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Rearranged Layouts to polish UI. Commands List functionality Finished">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/config.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/config.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/telemetry/system_telemetry_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/telemetry/system_telemetry_manager.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ui/cli.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/cli.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -41,59 +44,59 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000000002" />
-      <entry key="S10" value="1.0000000184823932" />
-      <entry key="S30" value="1.0067225548892953" />
-      <entry key="S60" value="1.2908942572505304" />
-      <entry key="M2" value="3.4120752921549258" />
-      <entry key="M5" value="13.44143973661258" />
-      <entry key="M10" value="28.90665976321787" />
-      <entry key="M15" value="43.517177001149115" />
-      <entry key="M30" value="97.97037270641071" />
-      <entry key="H1" value="238.37509538387403" />
-      <entry key="H2" value="556.1430146899072" />
-      <entry key="H4" value="1174.4713561905028" />
-      <entry key="D1" value="3221.793817416286" />
-      <entry key="W1" value="4016.703993430809" />
+      <entry key="S2" value="1.0000001954780426" />
+      <entry key="S5" value="1.002098399585058" />
+      <entry key="S10" value="1.0569183497762686" />
+      <entry key="S30" value="2.303498686673117" />
+      <entry key="S60" value="5.371766371130514" />
+      <entry key="M2" value="12.725355730091824" />
+      <entry key="M5" value="37.538024977192336" />
+      <entry key="M10" value="69.33566095646664" />
+      <entry key="M15" value="92.7838221687001" />
+      <entry key="M30" value="153.4461163151172" />
+      <entry key="H1" value="288.68553481053704" />
+      <entry key="H2" value="597.7271624737837" />
+      <entry key="H4" value="1212.332504426688" />
+      <entry key="D1" value="3307.36871111412" />
+      <entry key="W1" value="4135.4884525409" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.5807533817307095E-214" />
-      <entry key="S2" value="3.5458146489127694E-54" />
-      <entry key="S5" value="4.167603671523878E-22" />
-      <entry key="S10" value="2.0414710165052784E-11" />
-      <entry key="S30" value="2.746306746278219E-4" />
-      <entry key="S60" value="0.01821740528121159" />
-      <entry key="M2" value="0.20081924914508634" />
-      <entry key="M5" value="1.4576085666493077" />
-      <entry key="M10" value="3.8106665422520796" />
-      <entry key="M15" value="6.129683507544399" />
-      <entry key="M30" value="14.455790147922858" />
-      <entry key="H1" value="34.96747467205384" />
-      <entry key="H2" value="83.15737795141969" />
-      <entry key="H4" value="182.28811766242816" />
-      <entry key="D1" value="510.2672098328555" />
-      <entry key="W1" value="635.4946019350291" />
+      <entry key="MS100" value="5.3469798518306825E-129" />
+      <entry key="MS500" value="2.2162651099104452E-26" />
+      <entry key="S2" value="3.858403226211095E-7" />
+      <entry key="S5" value="0.002750773669340569" />
+      <entry key="S10" value="0.06223184552834132" />
+      <entry key="S30" value="0.942853770472635" />
+      <entry key="S60" value="2.3265263860197263" />
+      <entry key="M2" value="4.06355117358551" />
+      <entry key="M5" value="7.068312930379933" />
+      <entry key="M10" value="10.42252881712873" />
+      <entry key="M15" value="13.151203886312633" />
+      <entry key="M30" value="21.25632986035492" />
+      <entry key="H1" value="40.4936575475233" />
+      <entry key="H2" value="86.88040453727369" />
+      <entry key="H4" value="184.80491394748753" />
+      <entry key="D1" value="519.8999259551169" />
+      <entry key="W1" value="650.3580404034514" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="5.847063987397111E-4" />
-      <entry key="MS500" value="0.22562518186560748" />
-      <entry key="S2" value="0.6892025764878154" />
-      <entry key="S5" value="0.8616656036493544" />
-      <entry key="S10" value="0.9282594669058779" />
-      <entry key="S30" value="0.9824318355459691" />
-      <entry key="S60" value="1.2949997089906926" />
-      <entry key="M2" value="3.5984515753559028" />
-      <entry key="M5" value="14.87923770538479" />
-      <entry key="M10" value="32.69590984983251" />
-      <entry key="M15" value="49.6242963279937" />
-      <entry key="M30" value="112.39915663249697" />
-      <entry key="H1" value="273.3115598991061" />
-      <entry key="H2" value="639.267016913155" />
-      <entry key="H4" value="1356.7254456334492" />
-      <entry key="D1" value="3732.045843850047" />
-      <entry key="W1" value="4652.195905547649" />
+      <entry key="MS100" value="0.16840419710821128" />
+      <entry key="MS500" value="0.7002781604436024" />
+      <entry key="S2" value="0.9147824492353525" />
+      <entry key="S5" value="0.9691240304645047" />
+      <entry key="S10" value="1.0932618753063035" />
+      <entry key="S30" value="3.2046048580849527" />
+      <entry key="S60" value="7.64979316675276" />
+      <entry key="M2" value="16.74043386457301" />
+      <entry key="M5" value="44.56142359195082" />
+      <entry key="M10" value="79.71971717937595" />
+      <entry key="M15" value="105.90034360441031" />
+      <entry key="M30" value="174.6706559466711" />
+      <entry key="H1" value="329.1467986471041" />
+      <entry key="H2" value="684.5738683413613" />
+      <entry key="H4" value="1397.1032940349467" />
+      <entry key="D1" value="3827.253207955226" />
+      <entry key="W1" value="4785.843745764199" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -379,7 +382,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796143918361</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="Rearranged Layouts to polish UI. Commands List functionality Finished">
+      <option name="closed" value="true" />
+      <created>1796226130100</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1796226130100</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -420,7 +431,8 @@
     <MESSAGE value="Fixed Rich Table bug&#10;&#10;Uses the provided width within get_telemetry_table() and actually show lines." />
     <MESSAGE value="Implemented new thread &amp; Layout in order to get inputs from the user (not working yet)" />
     <MESSAGE value="Getting Command List is semi-functional. Stills need to beautify &amp; dynamic printing" />
-    <option name="LAST_COMMIT_MESSAGE" value="Getting Command List is semi-functional. Stills need to beautify &amp; dynamic printing" />
+    <MESSAGE value="Rearranged Layouts to polish UI. Commands List functionality Finished" />
+    <option name="LAST_COMMIT_MESSAGE" value="Rearranged Layouts to polish UI. Commands List functionality Finished" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796221632570" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />

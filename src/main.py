@@ -30,7 +30,7 @@ def main():
     # TODO: Remove hard-coded TELEMETRY_DICT
     commands_display: Group = CommandDisplay.get_commands_list(TelemetryConfig.TELEMETRY_DICT)
 
-    with Live(cli_output(telemetry_table, commands_display), refresh_per_second=TelemetryConfig.UI_REFRESH_FREQUENCY) as live:
+    with Live(cli_output(telemetry_table, commands_display), refresh_per_second=TelemetryConfig.UI_REFRESH_RATE) as live:
         while True:
             telemetry_data = get_updated_telemetry(telemetry_data)
             log_telemetry(telemetry_data)
@@ -38,7 +38,7 @@ def main():
             commands_display = CommandDisplay.get_commands_list(TelemetryConfig.TELEMETRY_DICT)
             live.update(cli_output(telemetry_table, commands_display))
 
-            time.sleep(TelemetryConfig.UPDATE_FREQUENCY)
+            time.sleep(TelemetryConfig.DATA_REFRESH_RATE)
 
 if __name__ == "__main__":
     main()

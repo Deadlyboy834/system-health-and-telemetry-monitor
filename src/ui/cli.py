@@ -20,6 +20,8 @@ def cli_thread(command_queue: Queue) -> None:
     while True:
         pass
 
+blinked: bool = False
+
 def cli_output(telemetry_table: Table, command_list: Group) -> Padding:
     output: Layout = Layout()
 
@@ -35,6 +37,7 @@ def cli_output(telemetry_table: Table, command_list: Group) -> Padding:
 
     output["telemetry"].update(telemetry_table)
     output["cli"]["commands"].update(command_list)
+    output["cli"]["inputs"].update(get_input_display("Hello World!", blinked))
 
     return Padding(output, pad=(2, 0, 0, 30))
 
@@ -195,3 +198,11 @@ class CommandDisplay:
        output_panel: Panel = Panel(commands_list, border_style="#FFFFFF", height=20)
        title: Align = Align.center(Text(text="Commands List", style="table.title"))
        return Group(title, output_panel)
+
+def get_input_display(last_text: str, has_blinked: bool) -> Group:
+    output: str = "> " + last_text
+
+    if not has_blinked:
+        output += "█"
+
+    return Group(Panel(Text(output), border_style="#FFFFFF"))

@@ -6,8 +6,9 @@ CONFIG_DICT: dict[str, Any] = get_config()
 class TelemetryConfig:
     TELEMETRY_DICT: Final[dict[str, Any]] = CONFIG_DICT["telemetry"]
 
-    UPDATE_FREQUENCY: Final[float | int] = TELEMETRY_DICT["update_frequency"]        # seconds
-    UI_REFRESH_FREQUENCY: Final[float | int] = TELEMETRY_DICT["ui_refresh_frequency"]   # refreshes per second
+    DATA_REFRESH_RATE: Final[float | int] = TELEMETRY_DICT["update_frequency"]        # seconds
+    UI_REFRESH_RATE: Final[float | int] = TELEMETRY_DICT["ui_refresh_frequency"]   # refreshes per second
+    CURSOR_REFRESH_RATE: Final[float | int] = CONFIG_DICT["input"]["cursor_refresh_rate"]
 
     class HeaderConfig(TypedDict):
         label: str
