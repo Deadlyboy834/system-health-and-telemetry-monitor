@@ -5,10 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Rearranged Layouts to polish UI. Commands List functionality Finished">
-      <change afterPath="$PROJECT_DIR$/.idea/pySourceRootDetection.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/ui/keyboard_input.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/ui/components/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/ui/components/telemetry_table.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/ui/input/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/telemetry/system_telemetry_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/telemetry/system_telemetry_manager.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ui/cli.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/cli.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ui/keyboard_input.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/input/keyboard_input.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,61 +49,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0014699675267686" />
-      <entry key="MS500" value="1.2713474584056905" />
-      <entry key="S2" value="1.8219754926082998" />
-      <entry key="S5" value="2.614262496389188" />
-      <entry key="S10" value="3.8023419312545896" />
-      <entry key="S30" value="7.292876338865263" />
-      <entry key="S60" value="11.035684053108463" />
-      <entry key="M2" value="16.852082081858416" />
-      <entry key="M5" value="34.91805726059317" />
-      <entry key="M10" value="57.0900758641698" />
-      <entry key="M15" value="72.01400995394819" />
-      <entry key="M30" value="113.34310750652683" />
-      <entry key="H1" value="219.0383953387214" />
-      <entry key="H2" value="491.7861144335054" />
-      <entry key="H4" value="1084.0192416946688" />
-      <entry key="D1" value="3306.555883001587" />
-      <entry key="W1" value="4235.235849515959" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000022697802422" />
+      <entry key="S5" value="1.0157126641241438" />
+      <entry key="S10" value="1.396048091135024" />
+      <entry key="S30" value="5.701421676934728" />
+      <entry key="S60" value="12.275213416312395" />
+      <entry key="M2" value="23.469681118992238" />
+      <entry key="M5" value="53.35635100242782" />
+      <entry key="M10" value="91.58107307752239" />
+      <entry key="M15" value="118.88129470227385" />
+      <entry key="M30" value="177.66514887237813" />
+      <entry key="H1" value="289.9746688033668" />
+      <entry key="H2" value="560.4624704971851" />
+      <entry key="H4" value="1149.1322408125702" />
+      <entry key="D1" value="3399.467245170509" />
+      <entry key="W1" value="4351.095663169885" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.0344052871968655E-75" />
-      <entry key="MS500" value="1.1526235672036318E-15" />
-      <entry key="S2" value="1.8425609967304466E-4" />
-      <entry key="S5" value="0.03207558922324262" />
-      <entry key="S10" value="0.17977084423770315" />
-      <entry key="S30" value="0.6860425941055953" />
-      <entry key="S60" value="1.4153244483056167" />
-      <entry key="M2" value="3.1029620706778624" />
-      <entry key="M5" value="8.427337408439643" />
-      <entry key="M10" value="14.28526736809651" />
-      <entry key="M15" value="17.828608357925855" />
-      <entry key="M30" value="25.545953093039387" />
-      <entry key="H1" value="41.764108488976625" />
-      <entry key="H2" value="82.79825098996474" />
-      <entry key="H4" value="176.19175025194284" />
-      <entry key="D1" value="530.5202265620846" />
-      <entry key="W1" value="676.8478689782744" />
+      <entry key="MS100" value="4.489132316249922E-133" />
+      <entry key="MS500" value="3.391817539514263E-27" />
+      <entry key="S2" value="2.435064544208686E-7" />
+      <entry key="S5" value="0.0028701938646698033" />
+      <entry key="S10" value="0.09079070774397667" />
+      <entry key="S30" value="1.3318251543814676" />
+      <entry key="S60" value="3.3301176764823692" />
+      <entry key="M2" value="6.868162756149985" />
+      <entry key="M5" value="15.04886789603076" />
+      <entry key="M10" value="24.342341523183023" />
+      <entry key="M15" value="30.75111685378997" />
+      <entry key="M30" value="43.12275941638337" />
+      <entry key="H1" value="62.07157371166117" />
+      <entry key="H2" value="103.80218964698851" />
+      <entry key="H4" value="196.9992432022589" />
+      <entry key="D1" value="555.9944181438724" />
+      <entry key="W1" value="706.0236235075059" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.19375464679874851" />
-      <entry key="MS500" value="0.918602941171488" />
-      <entry key="S2" value="1.6810144176254171" />
-      <entry key="S5" value="2.5581041551140453" />
-      <entry key="S10" value="3.901337883119253" />
-      <entry key="S30" value="7.881935185071415" />
-      <entry key="S60" value="12.342304507987274" />
-      <entry key="M2" value="19.848487193367486" />
-      <entry key="M5" value="43.25540934374526" />
-      <entry key="M10" value="71.30621593462568" />
-      <entry key="M15" value="89.78691561733362" />
-      <entry key="M30" value="138.85042608582572" />
-      <entry key="H1" value="260.77063727526877" />
-      <entry key="H2" value="574.5529240275248" />
-      <entry key="H4" value="1260.17859653895" />
-      <entry key="D1" value="3837.0603649900413" />
-      <entry key="W1" value="4912.08085913328" />
+      <entry key="MS100" value="7.576694453712731E-6" />
+      <entry key="MS500" value="0.0946010495605987" />
+      <entry key="S2" value="0.5545943786495128" />
+      <entry key="S5" value="0.806870742526369" />
+      <entry key="S10" value="1.352700978945733" />
+      <entry key="S30" value="6.892740268623082" />
+      <entry key="S60" value="15.463471239828586" />
+      <entry key="M2" value="30.200790010690184" />
+      <entry key="M5" value="68.28189246277803" />
+      <entry key="M10" value="115.8201217944885" />
+      <entry key="M15" value="149.5444181657715" />
+      <entry key="M30" value="220.72564690795593" />
+      <entry key="H1" value="352.00055002179147" />
+      <entry key="H2" value="664.226027647906" />
+      <entry key="H4" value="1346.0954781103837" />
+      <entry key="D1" value="3955.445169189191" />
+      <entry key="W1" value="5057.116304508403" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -114,32 +118,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.main.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "NewArchitecture",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "run.code.analysis.last.selected.profile": "aDefault",
-    "settings.editor.selected.configurable": "settings.sync"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;NewArchitecture&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;aDefault&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;settings.sync&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\hle\Programs\Python\SystemHealth&amp;TelemetryMonitor\src\ui\input" />
+      <recent name="C:\Users\hle\Programs\Python\SystemHealth&amp;TelemetryMonitor\src\ui" />
+      <recent name="C:\Users\hle\Programs\Python\SystemHealth&amp;TelemetryMonitor\src\ui\components" />
       <recent name="C:\Users\hle\Programs\Python\SystemHealth&amp;TelemetryMonitor\src" />
       <recent name="C:\Users\hle\Programs\Python\SystemHealth&amp;TelemetryMonitor\src\telemetry" />
-      <recent name="C:\Users\hle\Programs\Python\SystemHealth&amp;TelemetryMonitor\src\data" />
     </key>
   </component>
   <component name="RunManager">

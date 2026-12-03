@@ -30,7 +30,7 @@ class SystemTelemetry:
     from src.utils.file_io import initialize_logs_headers
     initialize_logs_headers(TelemetryConfig.LOGS_HEADERS)
 
-def get_updated_telemetry(telemetry_data: SystemTelemetry) -> SystemTelemetry:
+def get_updated_telemetry() -> SystemTelemetry:
     def get_disk_usage_info() -> tuple[float | int, int]:
         total_bytes: int = 0
         used_bytes: int = 0
@@ -55,6 +55,7 @@ def get_updated_telemetry(telemetry_data: SystemTelemetry) -> SystemTelemetry:
             logger.warning("Failed to execute %s: %s", function.__name__, error)
             return None
 
+    telemetry_data: SystemTelemetry = SystemTelemetry()
     virtual_memory: svmem = psutil.virtual_memory()
     disk_usage_info: tuple[float | int, int] = get_disk_usage_info()
 

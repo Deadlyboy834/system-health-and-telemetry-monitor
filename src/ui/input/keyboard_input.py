@@ -3,7 +3,6 @@ from queue import Queue, Empty
 from threading import Thread
 
 import msvcrt
-from time import sleep
 
 
 class KeyboardInput:
