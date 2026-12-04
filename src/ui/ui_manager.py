@@ -32,6 +32,7 @@ class UIManager:
     def update_ui(self) -> None:
         self.telemetry_table.refresh()
 
+
 class CommandDisplay:
     class Screens:
         MAIN = ("main",)

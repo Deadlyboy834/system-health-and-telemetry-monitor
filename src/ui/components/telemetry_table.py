@@ -6,7 +6,7 @@ from rich import box
 from rich.table import Table
 
 from src.config import TelemetryConfig
-from src.telemetry.system_telemetry_manager import SystemTelemetry, SystemTelemetryManager
+from src.telemetry.system_telemetry_manager import TelemetryStructure, TelemetryManager
 from src.ui.components.DynamicRenderable import DynamicRenderable
 
 
@@ -16,7 +16,7 @@ class TelemetryTable(DynamicRenderable):
         super().__init__()
 
         self.current_ui_component: Table | None = None
-        self.telemetry_manager: SystemTelemetryManager = SystemTelemetryManager()
+        self.telemetry_manager: TelemetryManager = TelemetryManager()
         self.telemetry_table: Table | None = None
         self.width: int = 60
 
@@ -54,7 +54,7 @@ class TelemetryTable(DynamicRenderable):
     def format_uptime(value: timedelta) -> str:
         return str(value)
 
-    def update_telemetry_table(self, telemetry_info: SystemTelemetry) -> None:
+    def update_telemetry_table(self, telemetry_info: TelemetryStructure) -> None:
         table: Table = Table(
             box=box.ROUNDED,
             title="Telemetry Data",
@@ -74,6 +74,7 @@ class TelemetryTable(DynamicRenderable):
             if system_header not in telemetry_data:
                 continue
 
+            # TODO: Check if users should see it
             raw_telemetry_value: Any = telemetry_data[system_header]
 
             formatter: Callable[[Any], str] = (

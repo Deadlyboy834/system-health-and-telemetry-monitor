@@ -14,7 +14,7 @@ import psutil
 from psutil._ntuples import svmem
 
 @dataclass
-class SystemTelemetry:
+class TelemetryStructure:
     cpu_usage_percentage: float | int = field(init=False)
     ram_usage_percentage: float | int = field(init=False)
     disk_usage_percentage: float | int = field(init=False)
@@ -32,26 +32,23 @@ class SystemTelemetry:
     initialize_logs_headers(TelemetryConfig.LOGS_HEADERS)
 
 
-class SystemTelemetryManager:
+class TelemetryManager:
     def __init__(self):
-        self.current_system_telemetry: SystemTelemetry | None = None
+        self.current_system_telemetry: TelemetryStructure | None = None
 
     def update_telemetry(self) -> None:
         self.current_system_telemetry = self.get_updated_telemetry()
         self.log_telemetry()
 
-    def get_current_system_telemetry(self) -> SystemTelemetry:
+    def get_current_system_telemetry(self) -> TelemetryStructure:
         if self.current_system_telemetry is None:
             self.update_telemetry()
-        else:
-            self.update_telemetry()
-            # NOTE: Remove this & use Scheduler to update telemetry in the future
 
-        assert self.current_system_telemetry
+        assert self.current_system_telemetry is not None
         return self.current_system_telemetry
 
     @staticmethod
-    def get_updated_telemetry() -> SystemTelemetry:
+    def get_updated_telemetry() -> TelemetryStructure:
         def get_disk_usage_info() -> tuple[float | int, int]:
             total_bytes: int = 0
             used_bytes: int = 0
@@ -76,7 +73,7 @@ class SystemTelemetryManager:
                 logger.warning("Failed to execute %s: %s", function.__name__, error)
                 return None
 
-        telemetry_data: SystemTelemetry = SystemTelemetry()
+        telemetry_data: TelemetryStructure = TelemetryStructure()
         virtual_memory: svmem = psutil.virtual_memory()
         disk_usage_info: tuple[float | int, int] = get_disk_usage_info()
 
