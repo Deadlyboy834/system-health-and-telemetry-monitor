@@ -1,45 +1,36 @@
-from dataclasses import asdict
-from datetime import timedelta
 from enum import Enum
-from queue import Queue
-from typing import Any, Callable
+from typing import Any
 
-from rich import box
 from rich.align import Align
 from rich.console import Group
 from rich.layout import Layout
-from rich.padding import Padding
 from rich.panel import Panel
-from rich.table import Table
 from rich.text import Text
 
-from src.telemetry.system_telemetry_manager import SystemTelemetry
-from src.config import TelemetryConfig, CONFIG_DICT
+from src.config import CONFIG_DICT
+from src.ui.components.telemetry_table import TelemetryTable
 
-def cli_thread(command_queue: Queue) -> None:
-    while True:
-        pass
 
-blinked: bool = False
+class UIManager:
+    def __init__(self, telemetry_table: TelemetryTable) -> None:
+        self.telemetry_table: TelemetryTable = telemetry_table
+        self.commands_display = None # TODO: Implement Commands display
+        self.inputs_display = None # TODO: Implement Inputs Display
+        self.ui_screen: Layout = Layout()
+        self.ui_screen.split_row(
+            Layout(name="telemetry", size=63),
+            Layout(name="cli", size=52)
+        )
 
-def cli_output(telemetry_table: Table, command_list: Group) -> Padding:
-    output: Layout = Layout()
+        self.ui_screen["cli"].split_column(
+            Layout(name="commands", size=21),
+            Layout(name="inputs", size=3)
+        )
 
-    output.split_row(
-        Layout(name="telemetry", size=55),
-        Layout(name="cli", size=52)
-    )
+        self.ui_screen["telemetry"].update(self.telemetry_table)
 
-    output["cli"].split_column(
-        Layout(name="commands", size=21),
-        Layout(name="inputs", size=3)
-    )
-
-    output["telemetry"].update(telemetry_table)
-    output["cli"]["commands"].update(command_list)
-    output["cli"]["inputs"].update(get_input_display("Hello World!", blinked))
-
-    return Padding(output, pad=(2, 0, 0, 30))
+    def update_ui(self) -> None:
+        self.telemetry_table.refresh()
 
 class CommandDisplay:
     class Screens:

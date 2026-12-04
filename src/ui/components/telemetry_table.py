@@ -6,23 +6,37 @@ from rich import box
 from rich.table import Table
 
 from src.config import TelemetryConfig
-from src.telemetry import system_telemetry_manager
-from src.telemetry.system_telemetry_manager import SystemTelemetry
+from src.telemetry.system_telemetry_manager import SystemTelemetry, SystemTelemetryManager
+from src.ui.components.DynamicRenderable import DynamicRenderable
 
 
-class TelemetryTable:
+class TelemetryTable(DynamicRenderable):
+
     def __init__(self):
+        super().__init__()
+
+        self.current_ui_component: Table | None = None
+        self.telemetry_manager: SystemTelemetryManager = SystemTelemetryManager()
         self.telemetry_table: Table | None = None
-        self.width: int = 52
-        self.TELEMETRY_FORMATTERS: dict[str, Callable] = {
-        "cpu_usage_percentage": self.format_percentage,
-        "ram_usage_percentage": self.format_percentage,
-        "disk_usage_percentage": self.format_percentage,
-        "total_ram": self.format_bytes,
-        "disk_capacity": self.format_bytes,
-        "status_number": self.format_status_number,
-        "system_uptime": self.format_uptime,
+        self.width: int = 60
+
+        self.TELEMETRY_FORMATTERS: dict[str, Callable[[Any], str]] = {
+            "cpu_usage_percentage": self.format_percentage,
+            "ram_usage_percentage": self.format_percentage,
+            "disk_usage_percentage": self.format_percentage,
+            "total_ram": self.format_bytes,
+            "disk_capacity": self.format_bytes,
+            "status_number": self.format_status_number,
+            "system_uptime": self.format_uptime,
         }
+
+    @property
+    def telemetry_table(self) -> Table | None:
+        return self.current_ui_component
+
+    @telemetry_table.setter
+    def telemetry_table(self, value: Table | None) -> None:
+        self.current_ui_component = value
 
     @staticmethod
     def format_percentage(value: float | int) -> str:
@@ -40,42 +54,38 @@ class TelemetryTable:
     def format_uptime(value: timedelta) -> str:
         return str(value)
 
-    def update_telemetry_table(self, telemetry_info: SystemTelemetry):
-        if self.telemetry_table is None:
-            self.telemetry_table: Table = Table(
-                box=box.ROUNDED,
-                title="Telemetry Data",
-                width=self.width,
-                show_lines=True,
-                show_header=False,
-                padding=(0, 2),
-                expand=False
-            )
+    def update_telemetry_table(self, telemetry_info: SystemTelemetry) -> None:
+        table: Table = Table(
+            box=box.ROUNDED,
+            title="Telemetry Data",
+            width=self.width,
+            show_lines=True,
+            show_header=False,
+            padding=(0, 2),
+            expand=False
+        )
 
-        assert self.telemetry_table is not None
-        self.telemetry_table.add_column(justify="left")
-        self.telemetry_table.add_column(justify="right")
+        table.add_column(justify="left")
+        table.add_column(justify="right")
 
-        telemetry_data: dict[str,Any] = asdict(telemetry_info)
+        telemetry_data: dict[str, Any] = asdict(telemetry_info)
 
         for system_header, values in TelemetryConfig.FIELDS.items():
             if system_header not in telemetry_data:
                 continue
 
             raw_telemetry_value: Any = telemetry_data[system_header]
-            function: Callable[[Any], str] = self.TELEMETRY_FORMATTERS.get(system_header, str)
 
-            value: str = function(raw_telemetry_value)
-            user_header = values["label"]
-            self.telemetry_table.add_row(user_header + ":", value)
+            formatter: Callable[[Any], str] = (
+                self.TELEMETRY_FORMATTERS.get(system_header, str)
+            )
 
-    def get_telemetry_table(self) -> Table:
-        if self.telemetry_table is None:
-            self.update_telemetry_table(TelemetryTable.get_telemetry_info())
+            value: str = formatter(raw_telemetry_value)
+            user_header: str = values["label"]
 
-        assert self.telemetry_table is not None
-        return self.telemetry_table
+            table.add_row(user_header + ":", value)
 
-    @staticmethod
-    def get_telemetry_info() -> SystemTelemetry:
-        return system_telemetry_manager.get_updated_telemetry()
+        self.telemetry_table = table
+
+    def refresh(self):
+        self.update_telemetry_table(self.telemetry_manager.get_current_system_telemetry())
