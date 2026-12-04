@@ -36,15 +36,15 @@ class SystemTelemetryManager:
     def __init__(self):
         self.current_system_telemetry: SystemTelemetry | None = None
 
-    def update_telemetry(self):
+    def update_telemetry(self) -> None:
         self.current_system_telemetry = self.get_updated_telemetry()
         self.log_telemetry()
 
     def get_current_system_telemetry(self) -> SystemTelemetry:
         if self.current_system_telemetry is None:
-            self.current_system_telemetry = self.get_updated_telemetry()
+            self.update_telemetry()
         else:
-            self.current_system_telemetry = self.get_updated_telemetry()
+            self.update_telemetry()
             # NOTE: Remove this & use Scheduler to update telemetry in the future
 
         assert self.current_system_telemetry
