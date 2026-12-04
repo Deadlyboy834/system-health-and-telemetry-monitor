@@ -26,74 +26,100 @@ class SystemTelemetry:
     disk_capacity: float | int = field(init=False)
     status_number: float | int = field(init=False)
     system_status: str = field(init=False)
+    timestamp: datetime | None = field(init=False)
 
     from src.utils.file_io import initialize_logs_headers
     initialize_logs_headers(TelemetryConfig.LOGS_HEADERS)
 
-def get_updated_telemetry() -> SystemTelemetry:
-    def get_disk_usage_info() -> tuple[float | int, int]:
-        total_bytes: int = 0
-        used_bytes: int = 0
 
-        for partition in psutil.disk_partitions():
-            if partition.fstype:
-                usage = psutil.disk_usage(partition.mountpoint)
-                total_bytes += usage.total
-                used_bytes += usage.used
+class SystemTelemetryManager:
+    def __init__(self):
+        self.current_system_telemetry: SystemTelemetry | None = None
 
-        return (used_bytes / total_bytes) * 100, total_bytes
-    def get_system_uptime() -> timedelta:
-        boot_timestamp: float | int = psutil.boot_time()
-        uptime_seconds: float | int = time.time() - boot_timestamp
+    def update_telemetry(self):
+        self.current_system_telemetry = self.get_updated_telemetry()
+        self.log_telemetry()
 
-        return timedelta(seconds=int(uptime_seconds))
+    def get_current_system_telemetry(self) -> SystemTelemetry:
+        if self.current_system_telemetry is None:
+            self.current_system_telemetry = self.get_updated_telemetry()
+        else:
+            self.current_system_telemetry = self.get_updated_telemetry()
+            # NOTE: Remove this & use Scheduler to update telemetry in the future
 
-    def safe_get(function: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
-        try:
-            return function(*args, **kwargs)
-        except Exception as error:
-            logger.warning("Failed to execute %s: %s", function.__name__, error)
-            return None
+        assert self.current_system_telemetry
+        return self.current_system_telemetry
 
-    telemetry_data: SystemTelemetry = SystemTelemetry()
-    virtual_memory: svmem = psutil.virtual_memory()
-    disk_usage_info: tuple[float | int, int] = get_disk_usage_info()
+    @staticmethod
+    def get_updated_telemetry() -> SystemTelemetry:
+        def get_disk_usage_info() -> tuple[float | int, int]:
+            total_bytes: int = 0
+            used_bytes: int = 0
 
-    telemetry_data.cpu_usage_percentage = safe_get(
-        psutil.cpu_percent,
-        TelemetryConfig.DATA_REFRESH_RATE
-    )
-    telemetry_data.ram_usage_percentage = safe_get(lambda: virtual_memory.percent)
-    telemetry_data.disk_usage_percentage = safe_get(lambda: disk_usage_info[0])
-    telemetry_data.system_uptime = safe_get(get_system_uptime)
-    telemetry_data.system_host_name = safe_get(socket.gethostname)
-    telemetry_data.system_os = safe_get(platform.system)
-    telemetry_data.num_cpu_cores = safe_get(psutil.cpu_count) or -1
-    telemetry_data.total_ram = safe_get(lambda: virtual_memory.total)
-    telemetry_data.disk_capacity = safe_get(lambda: disk_usage_info[1])
+            for partition in psutil.disk_partitions():
+                if partition.fstype:
+                    usage = psutil.disk_usage(partition.mountpoint)
+                    total_bytes += usage.total
+                    used_bytes += usage.used
 
-    telemetry_data.status_number = safe_get(
-        get_raw_status_number,
-        telemetry_data.cpu_usage_percentage,
-        telemetry_data.ram_usage_percentage,
-        telemetry_data.disk_usage_percentage
-    )
+            return (used_bytes / total_bytes) * 100, total_bytes
+        def get_system_uptime() -> timedelta:
+            boot_timestamp: float | int = psutil.boot_time()
+            uptime_seconds: float | int = time.time() - boot_timestamp
 
-    telemetry_data.system_status = safe_get(
-        classify,
-        telemetry_data.status_number
-    )
+            return timedelta(seconds=int(uptime_seconds))
 
-    return telemetry_data
+        def safe_get(function: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+            try:
+                return function(*args, **kwargs)
+            except Exception as error:
+                logger.warning("Failed to execute %s: %s", function.__name__, error)
+                return None
 
-def log_telemetry(telemetry_data: SystemTelemetry) -> None:
-    data: dict[str, Any] = asdict(telemetry_data)
-    data["timestamp"] = datetime.now()
-    headers: list[str] = list[str](TelemetryConfig.LOGS_HEADERS)
-    new_log_entry: dict[str, Any] = {
-        key: value
-        for key, value in data.items()
-        if key in TelemetryConfig.LOGS_HEADERS
-    }
+        telemetry_data: SystemTelemetry = SystemTelemetry()
+        virtual_memory: svmem = psutil.virtual_memory()
+        disk_usage_info: tuple[float | int, int] = get_disk_usage_info()
 
-    update_logs(new_log_entry, headers=headers)
+        telemetry_data.cpu_usage_percentage = safe_get(
+            psutil.cpu_percent,
+            TelemetryConfig.DATA_REFRESH_RATE
+        )
+        telemetry_data.ram_usage_percentage = safe_get(lambda: virtual_memory.percent)
+        telemetry_data.disk_usage_percentage = safe_get(lambda: disk_usage_info[0])
+        telemetry_data.system_uptime = safe_get(get_system_uptime)
+        telemetry_data.system_host_name = safe_get(socket.gethostname)
+        telemetry_data.system_os = safe_get(platform.system)
+        telemetry_data.num_cpu_cores = safe_get(psutil.cpu_count) or -1
+        telemetry_data.total_ram = safe_get(lambda: virtual_memory.total)
+        telemetry_data.disk_capacity = safe_get(lambda: disk_usage_info[1])
+
+        telemetry_data.status_number = safe_get(
+            get_raw_status_number,
+            telemetry_data.cpu_usage_percentage,
+            telemetry_data.ram_usage_percentage,
+            telemetry_data.disk_usage_percentage
+        )
+
+        telemetry_data.system_status = safe_get(
+            classify,
+            telemetry_data.status_number
+        )
+
+        telemetry_data.timestamp = safe_get(datetime.now)
+
+        return telemetry_data
+
+    def log_telemetry(self) -> None:
+        if self.current_system_telemetry is None:
+            return
+
+        data = asdict(self.current_system_telemetry)
+        headers = list(TelemetryConfig.LOGS_HEADERS)
+
+        new_log_entry = {
+            key: value
+            for key, value in data.items()
+            if key in headers
+        }
+
+        update_logs(new_log_entry, headers=headers)
