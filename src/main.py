@@ -20,7 +20,7 @@ class Application:
         self.input_thread: KeyboardInput = KeyboardInput()
         self.telemetry_manager: TelemetryManager = TelemetryManager()
         self.scheduler: TelemetryScheduler = TelemetryScheduler(self.telemetry_manager)
-        self.telemetry_table: TelemetryTable = TelemetryTable()
+        self.telemetry_table: TelemetryTable = TelemetryTable(self.telemetry_manager)
         self.ui_manager: UIManager = UIManager(telemetry_table=self.telemetry_table)
 
     def start(self):
@@ -30,7 +30,7 @@ class Application:
         with Live(self.ui_manager.ui_screen, refresh_per_second=TelemetryConfig.UI_REFRESH_RATE):
             while True:
                 self.ui_manager.update_ui()
-                sleep(TelemetryConfig.UI_REFRESH_RATE / 10)
+                sleep(0.1)
 
 if __name__ == "__main__":
     main()

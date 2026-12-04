@@ -13,7 +13,7 @@
 
     "telemetry": {
         "update_frequency": 1,
-        "ui_refresh_frequency": 10,
+        "ui_refresh_frequency": 20,
         "fields": {
             "cpu_usage_percentage": {
                 "label": "Processor Usage",

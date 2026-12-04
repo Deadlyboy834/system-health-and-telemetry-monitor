@@ -12,11 +12,11 @@ from src.ui.components.DynamicRenderable import DynamicRenderable
 
 class TelemetryTable(DynamicRenderable):
 
-    def __init__(self):
+    def __init__(self, telemetry_manager):
         super().__init__()
 
         self.current_ui_component: Table | None = None
-        self.telemetry_manager: TelemetryManager = TelemetryManager()
+        self.telemetry_manager: TelemetryManager = telemetry_manager
         self.telemetry_table: Table | None = None
         self.width: int = 60
 
@@ -89,4 +89,6 @@ class TelemetryTable(DynamicRenderable):
         self.telemetry_table = table
 
     def refresh(self):
-        self.update_telemetry_table(self.telemetry_manager.get_current_system_telemetry())
+        current_telemetry = self.telemetry_manager.get_current_system_telemetry()
+
+        self.update_telemetry_table(current_telemetry)
