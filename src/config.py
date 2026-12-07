@@ -18,11 +18,17 @@ class TelemetryConfig:
     FIELDS: Final[dict[str, HeaderConfig]] = TELEMETRY_DICT["fields"]
     SYSTEM_HEADERS: Final[list[str]] = list[str](FIELDS.keys())
 
-    USER_HEADERS: Final[list[str]] = [
+    USER_FRIENDLY_HEADERS: Final[list[str]] = [
         field["label"]
         for field in FIELDS.values()
         if field["user"]
     ]
+
+    USER_DISPLAY_HEADERS: Final[dict[str, Any]] = {
+        key: value
+        for key, value in FIELDS.items()
+        if value["user"]
+    }
 
     LOGS_HEADERS: Final[list[str]] = [
         key

@@ -109,13 +109,13 @@ class TelemetryTable(DynamicRenderable):
 
         telemetry_data: dict[str, Any] = asdict(telemetry_info)
 
-        for system_header, values in TelemetryConfig.FIELDS.items():
-            if system_header not in telemetry_data or not values["user"]:
+        for user_display_header, values in TelemetryConfig.USER_DISPLAY_HEADERS.items():
+            if user_display_header not in telemetry_data or not values["user"]:
                 continue
 
-            raw_value: Any = telemetry_data[system_header]
+            raw_value: Any = telemetry_data[user_display_header]
 
-            formatter = self.telemetry_formatters.get(system_header, str)
+            formatter = self.telemetry_formatters.get(user_display_header, str)
             value: str = formatter(raw_value)
 
             user_header: str = values["label"]
