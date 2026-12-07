@@ -1,5 +1,6 @@
 from dataclasses import asdict
 from datetime import timedelta
+from enum import Enum
 from typing import Callable, Any
 
 from rich import box
@@ -12,22 +13,76 @@ from src.ui.components.DynamicRenderable import DynamicRenderable
 
 class TelemetryTable(DynamicRenderable):
 
-    def __init__(self, telemetry_manager):
+    class Formatter:
+
+        @staticmethod
+        def format_cpu_usage_percentage(value: float | int) -> str:
+            return f"{value:.2f}%"
+
+        @staticmethod
+        def format_ram_usage_percentage(value: float | int) -> str:
+            return f"{value:.2f}%"
+
+        @staticmethod
+        def format_disk_usage_percentage(value: float | int) -> str:
+            return f"{value:.2f}%"
+
+        @staticmethod
+        def format_system_uptime(value: timedelta) -> str:
+            return str(value)
+
+        @staticmethod
+        def format_system_host_name(value: str) -> str:
+            return str(value)
+
+        @staticmethod
+        def format_system_os(value: str) -> str:
+            return str(value)
+
+        @staticmethod
+        def format_num_cpu_cores(value: int) -> str:
+            return str(value)
+
+        @staticmethod
+        def format_total_ram(value: int) -> str:
+            return f"{value} bytes"
+
+        @staticmethod
+        def format_disk_capacity(value: int) -> str:
+            return f"{value} bytes"
+
+        @staticmethod
+        def format_status_number(value: float | int) -> str:
+            return f"{value:.2f}"
+
+        @staticmethod
+        def format_system_status(value: Any) -> str:
+            return str(value.value) if isinstance(value, Enum) else str(value)
+
+        @staticmethod
+        def format_timestamp(value: Any) -> str:
+            return str(value)
+
+    def __init__(self, telemetry_manager: TelemetryManager):
         super().__init__()
 
         self.current_ui_component: Table | None = None
         self.telemetry_manager: TelemetryManager = telemetry_manager
-        self.telemetry_table: Table | None = None
         self.width: int = 60
 
-        self.TELEMETRY_FORMATTERS: dict[str, Callable[[Any], str]] = {
-            "cpu_usage_percentage": self.format_percentage,
-            "ram_usage_percentage": self.format_percentage,
-            "disk_usage_percentage": self.format_percentage,
-            "total_ram": self.format_bytes,
-            "disk_capacity": self.format_bytes,
-            "status_number": self.format_status_number,
-            "system_uptime": self.format_uptime,
+        self.telemetry_formatters: dict[str, Callable[[Any], str]] = {
+            "cpu_usage_percentage": self.Formatter.format_cpu_usage_percentage,
+            "ram_usage_percentage": self.Formatter.format_ram_usage_percentage,
+            "disk_usage_percentage": self.Formatter.format_disk_usage_percentage,
+            "system_uptime": self.Formatter.format_system_uptime,
+            "system_host_name": self.Formatter.format_system_host_name,
+            "system_os": self.Formatter.format_system_os,
+            "num_cpu_cores": self.Formatter.format_num_cpu_cores,
+            "total_ram": self.Formatter.format_total_ram,
+            "disk_capacity": self.Formatter.format_disk_capacity,
+            "status_number": self.Formatter.format_status_number,
+            "system_status": self.Formatter.format_system_status,
+            "timestamp": self.Formatter.format_timestamp
         }
 
     @property
@@ -37,22 +92,6 @@ class TelemetryTable(DynamicRenderable):
     @telemetry_table.setter
     def telemetry_table(self, value: Table | None) -> None:
         self.current_ui_component = value
-
-    @staticmethod
-    def format_percentage(value: float | int) -> str:
-        return f"{value:.2f}%"
-
-    @staticmethod
-    def format_bytes(value: int) -> str:
-        return f"{value} bytes"
-
-    @staticmethod
-    def format_status_number(value: float | int) -> str:
-        return f"{value:.2f}"
-
-    @staticmethod
-    def format_uptime(value: timedelta) -> str:
-        return str(value)
 
     def update_telemetry_table(self, telemetry_info: TelemetryStructure) -> None:
         table: Table = Table(
@@ -71,24 +110,19 @@ class TelemetryTable(DynamicRenderable):
         telemetry_data: dict[str, Any] = asdict(telemetry_info)
 
         for system_header, values in TelemetryConfig.FIELDS.items():
-            if system_header not in telemetry_data:
+            if system_header not in telemetry_data or not values["user"]:
                 continue
 
-            # TODO: Check if users should see it
-            raw_telemetry_value: Any = telemetry_data[system_header]
+            raw_value: Any = telemetry_data[system_header]
 
-            formatter: Callable[[Any], str] = (
-                self.TELEMETRY_FORMATTERS.get(system_header, str)
-            )
+            formatter = self.telemetry_formatters.get(system_header, str)
+            value: str = formatter(raw_value)
 
-            value: str = formatter(raw_telemetry_value)
             user_header: str = values["label"]
-
             table.add_row(user_header + ":", value)
 
         self.telemetry_table = table
 
-    def refresh(self):
+    def refresh(self) -> None:
         current_telemetry = self.telemetry_manager.get_current_system_telemetry()
-
         self.update_telemetry_table(current_telemetry)
