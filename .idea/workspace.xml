@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Refactored formatters into their own class and specialized formatters for each fields.">
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Fixed telemetry_table including fields that users shouldn't see">
+      <change afterPath="$PROJECT_DIR$/src/ui/components/commands_display.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ui/components/telemetry_table.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/components/telemetry_table.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ui/ui_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/ui_manager.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,61 +44,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="9.276799310497504E-33" />
-      <entry key="MS500" value="3.921748002796897E-7" />
-      <entry key="S2" value="0.02548997180059853" />
-      <entry key="S5" value="0.28115824300369496" />
-      <entry key="S10" value="0.9077256355522377" />
-      <entry key="S30" value="4.738170366380004" />
-      <entry key="S60" value="10.349079655839283" />
-      <entry key="M2" value="18.29402920049802" />
-      <entry key="M5" value="33.64183443424404" />
-      <entry key="M10" value="53.09240672343193" />
-      <entry key="M15" value="74.341848732099" />
-      <entry key="M30" value="157.87325990270833" />
-      <entry key="H1" value="342.1084252166679" />
-      <entry key="H2" value="677.0907648766457" />
-      <entry key="H4" value="1296.528914748163" />
-      <entry key="D1" value="4004.4147077336966" />
-      <entry key="W1" value="5331.057538200342" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000000004772" />
-      <entry key="S5" value="1.0000178191667357" />
-      <entry key="S10" value="1.0067912478874383" />
-      <entry key="S30" value="1.548555229321949" />
-      <entry key="S60" value="3.2159534196999147" />
-      <entry key="M2" value="6.543013813863803" />
-      <entry key="M5" value="13.240746662982842" />
-      <entry key="M10" value="19.19496106572695" />
-      <entry key="M15" value="23.815090864644684" />
-      <entry key="M30" value="38.910341846391404" />
-      <entry key="H1" value="71.2318093441749" />
-      <entry key="H2" value="130.83007625868748" />
-      <entry key="H4" value="237.00066853366678" />
-      <entry key="D1" value="680.326854273405" />
-      <entry key="W1" value="892.862989080608" />
+      <entry key="S2" value="1.0000000000027889" />
+      <entry key="S5" value="1.000023896220622" />
+      <entry key="S10" value="1.005049264521938" />
+      <entry key="S30" value="1.2827302580348527" />
+      <entry key="S60" value="2.0062751019643237" />
+      <entry key="M2" value="3.2650967256186094" />
+      <entry key="M5" value="7.811071030819705" />
+      <entry key="M10" value="14.5138280918379" />
+      <entry key="M15" value="20.420435205742873" />
+      <entry key="M30" value="49.818798435116264" />
+      <entry key="H1" value="160.03077304787405" />
+      <entry key="H2" value="449.9554973459667" />
+      <entry key="H4" value="1057.427959367553" />
+      <entry key="D1" value="3979.6570637531336" />
+      <entry key="W1" value="5521.4079949880115" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.58592088982864E-125" />
+      <entry key="S5" value="1.681225686212811E-50" />
+      <entry key="S10" value="1.8784186370469567E-25" />
+      <entry key="S30" value="1.5569461071743883E-8" />
+      <entry key="S60" value="3.596589573860281E-4" />
+      <entry key="M2" value="0.06050318958936059" />
+      <entry key="M5" value="1.359779515726388" />
+      <entry key="M10" value="3.9055930463617736" />
+      <entry key="M15" value="5.866941682791692" />
+      <entry key="M30" value="12.598035520005805" />
+      <entry key="H1" value="33.94641813530996" />
+      <entry key="H2" value="87.48531080958715" />
+      <entry key="H4" value="194.4442593391946" />
+      <entry key="D1" value="679.142352378508" />
+      <entry key="W1" value="928.228969882758" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.007494250932228625" />
-      <entry key="MS500" value="0.37579037708149066" />
-      <entry key="S2" value="0.7927070429979988" />
-      <entry key="S5" value="1.1113499371901527" />
-      <entry key="S10" value="1.7695392626149005" />
-      <entry key="S30" value="6.1568242894658045" />
-      <entry key="S60" value="13.4320826385995" />
-      <entry key="M2" value="24.714465223122655" />
-      <entry key="M5" value="46.791604702042214" />
-      <entry key="M10" value="72.2214744981359" />
-      <entry key="M15" value="98.10045935047174" />
-      <entry key="M30" value="196.7333377538078" />
-      <entry key="H1" value="413.29167119665044" />
-      <entry key="H2" value="807.8751010574168" />
-      <entry key="H4" value="1533.4876896870965" />
-      <entry key="D1" value="4684.721540221837" />
-      <entry key="W1" value="6223.916777381676" />
+      <entry key="MS100" value="0.8585654364377537" />
+      <entry key="MS500" value="0.9699619103417348" />
+      <entry key="S2" value="0.992404374688566" />
+      <entry key="S5" value="0.9969785526983319" />
+      <entry key="S10" value="1.003510777150978" />
+      <entry key="S30" value="1.2820088412228925" />
+      <entry key="S60" value="2.0059935130670046" />
+      <entry key="M2" value="3.3240501248847156" />
+      <entry key="M5" value="9.16350631813989" />
+      <entry key="M10" value="18.4095108984866" />
+      <entry key="M15" value="26.276985561559197" />
+      <entry key="M30" value="62.40243222603588" />
+      <entry key="H1" value="193.95403524290583" />
+      <entry key="H2" value="537.4095507673691" />
+      <entry key="H4" value="1251.8372403605742" />
+      <entry key="D1" value="4658.779265278086" />
+      <entry key="W1" value="6449.633041064167" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -452,7 +452,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796654928666</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="Fixed telemetry_table including fields that users shouldn't see">
+      <option name="closed" value="true" />
+      <created>1796656210861</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1796656210861</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -470,7 +478,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Move functions &amp; modules into new modules" />
     <MESSAGE value="Added data management &amp; save &amp; write functionality" />
     <MESSAGE value="Added a module for future CLI interface. Not implemented yet" />
     <MESSAGE value="Added initialization &amp; getting headers functionality" />
@@ -495,7 +502,8 @@
     <MESSAGE value="Fixed broken loggings" />
     <MESSAGE value="Added system_telemetry_scheduler.py to handle automatic, periodic updates in a separate thread." />
     <MESSAGE value="Refactored formatters into their own class and specialized formatters for each fields." />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactored formatters into their own class and specialized formatters for each fields." />
+    <MESSAGE value="Fixed telemetry_table including fields that users shouldn't see" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed telemetry_table including fields that users shouldn't see" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796221632570" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
