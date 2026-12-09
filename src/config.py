@@ -36,6 +36,35 @@ class TelemetryConfig:
         if field["log"]
     ]
 
+    CONFIG_LABELS = {
+        "main": "Main",
+
+        "warning_thresholds": "Warning Thresholds",
+        "resource_usage_levels": "Resource Usage Levels",
+        "input": "Input Settings",
+
+        "normal": "Normal",
+        "warning": "Warning",
+        "critical": "Critical",
+
+        "telemetry": "Telemetry Settings",
+        "update_frequency": "Data Collection Frequency",
+        "ui_refresh_frequency": "UI Refresh Frequency",
+        "cursor_refresh_rate": "Cursor Refresh Frequency",
+        "fields": "Telemetry Fields",
+
+        "label": "Display Name",
+        "log": "Log to CSV",
+        "user": "Display in Telemetry",
+    }
+
+    CONFIG_LABELS.update({
+        key: field["label"]
+        for key, field in FIELDS.items()
+    })
+
+    NO_NAVIGATION = "~~~"
+
 class ResourceUsageLevels:
     USAGE_LEVELS_DICT: Final[dict[str, str]] = CONFIG_DICT["resource_usage_levels"]
 

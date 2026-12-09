@@ -4,15 +4,13 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Added commands_display.py. Display current commands based on pathing">
-      <change afterPath="$PROJECT_DIR$/src/ui/components/input_display.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/ui/input/input_processor.py" afterDir="false" />
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Refactored to allow inputs into input display&#10;&#10;InputProcessor now acts as a middleman between InputDisplay and KeyboardInput. Moved modules to better fit conventions.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ui/components/DynamicRenderable.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/components/dynamic_renderable.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ui/components/commands_display.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/components/commands_display.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ui/components/telemetry_table.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/components/telemetry_table.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ui/input/keyboard_input.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/input/keyboard_input.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ui/components/input_display.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/components/input_display.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ui/input/input_processor.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/input/input_processor.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ui/ui_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/ui_manager.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -50,61 +48,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000002094" />
-      <entry key="S2" value="1.0009915924453852" />
-      <entry key="S5" value="1.1379920908543717" />
-      <entry key="S10" value="1.880226566772341" />
-      <entry key="S30" value="5.31974447293104" />
-      <entry key="S60" value="8.363018120960525" />
-      <entry key="M2" value="11.724939532677793" />
-      <entry key="M5" value="18.131175361732435" />
-      <entry key="M10" value="29.36536720855091" />
-      <entry key="M15" value="43.29308011388705" />
-      <entry key="M30" value="94.82432370609574" />
-      <entry key="H1" value="208.83797495436588" />
-      <entry key="H2" value="460.6938104438915" />
-      <entry key="H4" value="1023.1948633978556" />
-      <entry key="D1" value="4145.121480579503" />
-      <entry key="W1" value="5963.638854951456" />
+      <entry key="MS100" value="1.6254616519261235E-16" />
+      <entry key="MS500" value="7.07111302896664E-4" />
+      <entry key="S2" value="0.22096398278277915" />
+      <entry key="S5" value="0.8047382862630215" />
+      <entry key="S10" value="1.262153607042911" />
+      <entry key="S30" value="1.7457311186492375" />
+      <entry key="S60" value="2.3854414486459823" />
+      <entry key="M2" value="5.198351953193141" />
+      <entry key="M5" value="20.692835391876983" />
+      <entry key="M10" value="51.74243986482124" />
+      <entry key="M15" value="81.52127810763446" />
+      <entry key="M30" value="158.63202229411309" />
+      <entry key="H1" value="290.02539469685" />
+      <entry key="H2" value="545.0350842112568" />
+      <entry key="H4" value="1096.7099843925548" />
+      <entry key="D1" value="4300.874980537942" />
+      <entry key="W1" value="6247.343768799429" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="8.886408393703773E-89" />
-      <entry key="MS500" value="2.4532694682676276E-18" />
-      <entry key="S2" value="3.992438654208883E-5" />
-      <entry key="S5" value="0.02219092867307135" />
-      <entry key="S10" value="0.25998339691980754" />
-      <entry key="S30" value="1.7446794301527249" />
-      <entry key="S60" value="2.927360505414933" />
-      <entry key="M2" value="3.827530036458336" />
-      <entry key="M5" value="5.228062450116988" />
-      <entry key="M10" value="8.916515304068206" />
-      <entry key="M15" value="13.745857160215914" />
-      <entry key="M30" value="31.336491105402736" />
-      <entry key="H1" value="66.4665870680075" />
-      <entry key="H2" value="128.24151897280527" />
-      <entry key="H4" value="240.70402491785978" />
-      <entry key="D1" value="778.0063359501187" />
-      <entry key="W1" value="1077.0532265398763" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000023128" />
+      <entry key="S30" value="1.0002010998148676" />
+      <entry key="S60" value="1.0204600459259194" />
+      <entry key="M2" value="1.2323890729017322" />
+      <entry key="M5" value="2.818044056087552" />
+      <entry key="M10" value="7.436792243895241" />
+      <entry key="M15" value="12.640639570334365" />
+      <entry key="M30" value="28.201508152908694" />
+      <entry key="H1" value="60.27680791021431" />
+      <entry key="H2" value="122.34814724544168" />
+      <entry key="H4" value="237.2367711569882" />
+      <entry key="D1" value="798.9607578279555" />
+      <entry key="W1" value="1122.065672246302" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.00312917920933446" />
-      <entry key="MS500" value="0.3155630080281136" />
-      <entry key="S2" value="0.7503628291413167" />
-      <entry key="S5" value="1.0408486819618987" />
-      <entry key="S10" value="2.043101570105613" />
-      <entry key="S30" value="6.96627399860856" />
-      <entry key="S60" value="11.212885583261023" />
-      <entry key="M2" value="15.497370582161876" />
-      <entry key="M5" value="23.32433764758114" />
-      <entry key="M10" value="38.25267302103556" />
-      <entry key="M15" value="57.00911100826637" />
-      <entry key="M30" value="126.12615368664913" />
-      <entry key="H1" value="275.2670556279306" />
-      <entry key="H2" value="588.897220676531" />
-      <entry key="H4" value="1263.8607056505664" />
-      <entry key="D1" value="4923.105751123716" />
-      <entry key="W1" value="7040.687678144554" />
+      <entry key="MS100" value="0.003569654102458598" />
+      <entry key="MS500" value="0.32424717500839473" />
+      <entry key="S2" value="0.929742301427725" />
+      <entry key="S5" value="1.6295122961415132" />
+      <entry key="S10" value="2.1531033659949075" />
+      <entry key="S30" value="2.702128184020873" />
+      <entry key="S60" value="3.3783903506001463" />
+      <entry key="M2" value="6.404107030797437" />
+      <entry key="M5" value="23.476215561856826" />
+      <entry key="M10" value="59.13908042732633" />
+      <entry key="M15" value="94.12046433670344" />
+      <entry key="M30" value="186.79287778475071" />
+      <entry key="H1" value="350.2627275283567" />
+      <entry key="H2" value="667.3444329398851" />
+      <entry key="H4" value="1333.9083006784108" />
+      <entry key="D1" value="5099.8130358047" />
+      <entry key="W1" value="7369.4048495814095" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -474,7 +472,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796740774655</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="Refactored to allow inputs into input display&#10;&#10;InputProcessor now acts as a middleman between InputDisplay and KeyboardInput. Moved modules to better fit conventions.">
+      <option name="closed" value="true" />
+      <created>1796828188355</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1796828188355</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -492,7 +498,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added a module for future CLI interface. Not implemented yet" />
     <MESSAGE value="Added initialization &amp; getting headers functionality" />
     <MESSAGE value="Fixed circular imports. Logging functionality is working. Need to fix headers" />
     <MESSAGE value="Fixed &amp; finished logging capabilities" />
@@ -517,18 +522,8 @@
     <MESSAGE value="Refactored formatters into their own class and specialized formatters for each fields." />
     <MESSAGE value="Fixed telemetry_table including fields that users shouldn't see" />
     <MESSAGE value="Added commands_display.py. Display current commands based on pathing" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added commands_display.py. Display current commands based on pathing" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/main.py</url>
-          <line>19</line>
-          <option name="timeStamp" value="3" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="Refactored to allow inputs into input display&#10;&#10;InputProcessor now acts as a middleman between InputDisplay and KeyboardInput. Moved modules to better fit conventions." />
+    <option name="LAST_COMMIT_MESSAGE" value="Refactored to allow inputs into input display&#10;&#10;InputProcessor now acts as a middleman between InputDisplay and KeyboardInput. Moved modules to better fit conventions." />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796221632570" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />

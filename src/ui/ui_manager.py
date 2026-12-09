@@ -31,11 +31,12 @@ class UIManager:
         )
 
         self.ui_screen["telemetry"].update(self.telemetry_table)
-        self.ui_screen["cli"]["commands"].update(self.commands_display.commands_display)
+        self.ui_screen["cli"]["commands"].update(self.commands_display)
         self.ui_screen["cli"]["inputs"].update(self.inputs_display)
 
     def update_ui(self) -> None:
         self.telemetry_table.refresh()
+        self.commands_display.refresh()
         self.inputs_display.refresh()
 
 def get_input_display(last_text: str, has_blinked: bool) -> Group:

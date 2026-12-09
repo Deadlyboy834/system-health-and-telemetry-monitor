@@ -23,7 +23,7 @@ class Application:
 
         self.telemetry_table: TelemetryTable = TelemetryTable(self.telemetry_manager)
         self.commands_display: CommandDisplay = CommandDisplay()
-        self.input_display: InputDisplay = InputDisplay()
+        self.input_display: InputDisplay = InputDisplay(self.commands_display.navigate)
 
         self.ui_manager: UIManager = UIManager(
             telemetry_table=self.telemetry_table,
