@@ -7,7 +7,7 @@ from rich.panel import Panel
 from rich.text import Text
 
 from src.config import CONFIG_DICT
-from src.ui.components.DynamicRenderable import DynamicRenderable
+from src.ui.components.dynamic_renderable import DynamicRenderable
 
 
 class CommandDisplay(DynamicRenderable):
@@ -53,7 +53,7 @@ class CommandDisplay(DynamicRenderable):
         super().__init__()
         self.current_ui_component: Group = self.commands_display
 
-        self.current_path: list[str] = ["warning_thresholds", "normal"]
+        self.current_path: list[str] = []
         self.current_dict: dict[str, Any]
 
         self.update_raw_dict()

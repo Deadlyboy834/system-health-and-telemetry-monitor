@@ -5,8 +5,9 @@ from rich.live import Live
 from src.config import TelemetryConfig
 from src.telemetry.system_telemetry_manager import TelemetryManager
 from src.telemetry.system_telemetry_scheduler import TelemetryScheduler
+from src.ui.components.commands_display import CommandDisplay
+from src.ui.components.input_display import InputDisplay
 from src.ui.components.telemetry_table import TelemetryTable
-from src.ui.input.keyboard_input import KeyboardInput
 from src.ui.ui_manager import UIManager
 
 
@@ -17,15 +18,22 @@ def main():
 
 class Application:
     def __init__(self):
-        self.input_thread: KeyboardInput = KeyboardInput()
         self.telemetry_manager: TelemetryManager = TelemetryManager()
         self.scheduler: TelemetryScheduler = TelemetryScheduler(self.telemetry_manager)
+
         self.telemetry_table: TelemetryTable = TelemetryTable(self.telemetry_manager)
-        self.ui_manager: UIManager = UIManager(telemetry_table=self.telemetry_table)
+        self.commands_display: CommandDisplay = CommandDisplay()
+        self.input_display: InputDisplay = InputDisplay()
+
+        self.ui_manager: UIManager = UIManager(
+            telemetry_table=self.telemetry_table,
+            commands_display=self.commands_display,
+            inputs_display=self.input_display
+        )
 
     def start(self):
-        self.input_thread.start()
         self.scheduler.start()
+        self.input_display.start()
 
         with Live(self.ui_manager.ui_screen, refresh_per_second=TelemetryConfig.UI_REFRESH_RATE):
             while True:

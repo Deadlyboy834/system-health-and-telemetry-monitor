@@ -8,7 +8,7 @@ from rich.table import Table
 
 from src.config import TelemetryConfig
 from src.telemetry.system_telemetry_manager import TelemetryStructure, TelemetryManager
-from src.ui.components.DynamicRenderable import DynamicRenderable
+from src.ui.components.dynamic_renderable import DynamicRenderable
 
 
 class TelemetryTable(DynamicRenderable):
