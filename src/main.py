@@ -10,7 +10,7 @@ from src.ui.components.input_display import InputDisplay
 from src.ui.components.telemetry_table import TelemetryTable
 from src.ui.ui_manager import UIManager
 
-
+#
 def main():
     app = Application()
     app.start()
