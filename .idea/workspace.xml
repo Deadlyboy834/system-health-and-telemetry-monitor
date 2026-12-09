@@ -4,14 +4,9 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Refactored to allow inputs into input display&#10;&#10;InputProcessor now acts as a middleman between InputDisplay and KeyboardInput. Moved modules to better fit conventions.">
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Commands display working">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ui/components/commands_display.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/components/commands_display.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ui/components/input_display.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/components/input_display.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ui/input/input_processor.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/input/input_processor.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ui/ui_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/ui_manager.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,61 +43,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6254616519261235E-16" />
-      <entry key="MS500" value="7.07111302896664E-4" />
-      <entry key="S2" value="0.22096398278277915" />
-      <entry key="S5" value="0.8047382862630215" />
-      <entry key="S10" value="1.262153607042911" />
-      <entry key="S30" value="1.7457311186492375" />
-      <entry key="S60" value="2.3854414486459823" />
-      <entry key="M2" value="5.198351953193141" />
-      <entry key="M5" value="20.692835391876983" />
-      <entry key="M10" value="51.74243986482124" />
-      <entry key="M15" value="81.52127810763446" />
-      <entry key="M30" value="158.63202229411309" />
-      <entry key="H1" value="290.02539469685" />
-      <entry key="H2" value="545.0350842112568" />
-      <entry key="H4" value="1096.7099843925548" />
-      <entry key="D1" value="4300.874980537942" />
-      <entry key="W1" value="6247.343768799429" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000000000015086" />
+      <entry key="S2" value="1.001970803972353" />
+      <entry key="S5" value="1.082767117600553" />
+      <entry key="S10" value="1.2883642556758026" />
+      <entry key="S30" value="2.052999736584278" />
+      <entry key="S60" value="4.356792590607821" />
+      <entry key="M2" value="9.547808549722305" />
+      <entry key="M5" value="22.431109109506394" />
+      <entry key="M10" value="45.248751652386" />
+      <entry key="M15" value="70.74569709621264" />
+      <entry key="M30" value="146.00960802643198" />
+      <entry key="H1" value="280.48889916846537" />
+      <entry key="H2" value="538.0580192955183" />
+      <entry key="H4" value="1089.0394194459882" />
+      <entry key="D1" value="4312.218404506035" />
+      <entry key="W1" value="6287.720549719982" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000023128" />
-      <entry key="S30" value="1.0002010998148676" />
-      <entry key="S60" value="1.0204600459259194" />
-      <entry key="M2" value="1.2323890729017322" />
-      <entry key="M5" value="2.818044056087552" />
-      <entry key="M10" value="7.436792243895241" />
-      <entry key="M15" value="12.640639570334365" />
-      <entry key="M30" value="28.201508152908694" />
-      <entry key="H1" value="60.27680791021431" />
-      <entry key="H2" value="122.34814724544168" />
-      <entry key="H4" value="237.2367711569882" />
-      <entry key="D1" value="798.9607578279555" />
-      <entry key="W1" value="1122.065672246302" />
+      <entry key="MS100" value="1.182973771863291E-22" />
+      <entry key="MS500" value="4.117140797331778E-5" />
+      <entry key="S2" value="0.08413522934070282" />
+      <entry key="S5" value="0.5279034252062917" />
+      <entry key="S10" value="1.173598577250567" />
+      <entry key="S30" value="2.2577757178308917" />
+      <entry key="S60" value="3.2872318441352766" />
+      <entry key="M2" value="5.135358556299017" />
+      <entry key="M5" value="8.793805264324462" />
+      <entry key="M10" value="13.177586526377821" />
+      <entry key="M15" value="17.688933026405234" />
+      <entry key="M30" value="32.16431925706036" />
+      <entry key="H1" value="63.309877941411536" />
+      <entry key="H2" value="125.03884573560396" />
+      <entry key="H4" value="240.2028663820576" />
+      <entry key="D1" value="807.1474666307323" />
+      <entry key="W1" value="1135.6958098453167" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.003569654102458598" />
-      <entry key="MS500" value="0.32424717500839473" />
-      <entry key="S2" value="0.929742301427725" />
-      <entry key="S5" value="1.6295122961415132" />
-      <entry key="S10" value="2.1531033659949075" />
-      <entry key="S30" value="2.702128184020873" />
-      <entry key="S60" value="3.3783903506001463" />
-      <entry key="M2" value="6.404107030797437" />
-      <entry key="M5" value="23.476215561856826" />
-      <entry key="M10" value="59.13908042732633" />
-      <entry key="M15" value="94.12046433670344" />
-      <entry key="M30" value="186.79287778475071" />
-      <entry key="H1" value="350.2627275283567" />
-      <entry key="H2" value="667.3444329398851" />
-      <entry key="H4" value="1333.9083006784108" />
-      <entry key="D1" value="5099.8130358047" />
-      <entry key="W1" value="7369.4048495814095" />
+      <entry key="MS100" value="6.763229824760375E-4" />
+      <entry key="MS500" value="0.2322935498688318" />
+      <entry key="S2" value="0.7417153013011715" />
+      <entry key="S5" value="1.3680461930887666" />
+      <entry key="S10" value="2.2726818001374722" />
+      <entry key="S30" value="4.211026745831572" />
+      <entry key="S60" value="7.576378657748323" />
+      <entry key="M2" value="14.631388313628957" />
+      <entry key="M5" value="31.185743191589584" />
+      <entry key="M10" value="58.390382932645885" />
+      <entry key="M15" value="88.39830213050502" />
+      <entry key="M30" value="178.13675111900068" />
+      <entry key="H1" value="343.761185151604" />
+      <entry key="H2" value="663.0590393259426" />
+      <entry key="H4" value="1329.2043252200415" />
+      <entry key="D1" value="5119.343120871692" />
+      <entry key="W1" value="7423.411739276746" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -117,29 +112,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.main.executor": "Run",
-    "Python.test.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "NewArchitecture",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "run.code.analysis.last.selected.profile": "aDefault",
-    "settings.editor.selected.configurable": "preferences.keymap",
-    "settings.editor.splitter.proportion": "0.20252167"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;NewArchitecture&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;aDefault&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;settings.editor.splitter.proportion&quot;: &quot;0.20252167&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\hle\Programs\Python\SystemHealth&amp;TelemetryMonitor\src\ui\input" />
@@ -180,7 +175,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-342d7f33e45b-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.351" />
+        <option value="bundled-python-sdk-bd0420dd69d0-f23a76ab2c22-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.8311.194" />
       </set>
     </attachedChunks>
   </component>
@@ -480,7 +475,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796828188355</updated>
     </task>
-    <option name="localTasksCounter" value="35" />
+    <task id="LOCAL-00035" summary="Commands display working">
+      <option name="closed" value="true" />
+      <created>1796833054111</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1796833054111</updated>
+    </task>
+    <option name="localTasksCounter" value="36" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -498,7 +501,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added initialization &amp; getting headers functionality" />
     <MESSAGE value="Fixed circular imports. Logging functionality is working. Need to fix headers" />
     <MESSAGE value="Fixed &amp; finished logging capabilities" />
     <MESSAGE value="Added a system status classifier. Still needs thresholds &amp; weights tuning and choose which models to use" />
@@ -523,7 +525,8 @@
     <MESSAGE value="Fixed telemetry_table including fields that users shouldn't see" />
     <MESSAGE value="Added commands_display.py. Display current commands based on pathing" />
     <MESSAGE value="Refactored to allow inputs into input display&#10;&#10;InputProcessor now acts as a middleman between InputDisplay and KeyboardInput. Moved modules to better fit conventions." />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactored to allow inputs into input display&#10;&#10;InputProcessor now acts as a middleman between InputDisplay and KeyboardInput. Moved modules to better fit conventions." />
+    <MESSAGE value="Commands display working" />
+    <option name="LAST_COMMIT_MESSAGE" value="Commands display working" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796221632570" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />

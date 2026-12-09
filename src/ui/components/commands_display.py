@@ -1,6 +1,5 @@
 from typing import Any
 
-from rich.console import Console
 from rich.align import Align
 from rich.console import Group
 from rich.panel import Panel
@@ -65,19 +64,36 @@ class CommandDisplay(DynamicRenderable):
         self.current_dict = section
 
     def update_commands_display(self) -> None:
-       commands_list: Text = Text(justify="left")
+        # TODO: Move to Config
+        type_names = {
+            str: "Text",
+            int: "Integer",
+            float: "Decimal",
+            bool: "Boolean",
+            dict: "Section",
+            list: "List"
+        }
 
-       keys = [
-           key for key in self.current_dict.keys()
-           if key != "log_initialized"
-       ]
+        commands_list: Text = Text(justify="left")
+        output_panel: Panel = Panel(commands_list, border_style="#FFFFFF", height=20)
+        title: Align = Align.center(Text(text="Commands List", style="table.title"))
 
-       for index, raw_label in enumerate[str](keys, start=0):
-           commands_list.append(f"{index + 1}. {TelemetryConfig.CONFIG_LABELS[raw_label]}\n")
+        try:
+            keys = [
+               key for key in self.current_dict.keys()
+               if key != "log_initialized"
+            ]
 
-       output_panel: Panel = Panel(commands_list, border_style="#FFFFFF", height=20)
-       title: Align = Align.center(Text(text="Commands List", style="table.title"))
-       self.commands_display = Group(title, output_panel)
+            for index, raw_label in enumerate[str](keys, start=0):
+               commands_list.append(f"{index + 1}. {TelemetryConfig.CONFIG_LABELS[raw_label]}\n")
+
+        except AttributeError:
+            commands_list.append(f"Updating Field \"{TelemetryConfig.CONFIG_LABELS[self.current_path[-1]]}\"\n")
+            commands_list.append(f"Current Value: {self.current_dict}\n")
+            commands_list.append(f"Type: {type_names[type(self.current_dict)]}\n")
+            commands_list.append(f"Enter nothing to cancel\n")
+
+        self.commands_display = Group(title, output_panel)
 
     def refresh(self) -> None:
         self.update_raw_dict()
