@@ -1,3 +1,4 @@
+from rich.align import Align
 from rich.console import Group
 from rich.layout import Layout
 from rich.panel import Panel
@@ -19,20 +20,25 @@ class UIManager:
         self.commands_display: CommandDisplay = commands_display
         self.inputs_display: InputDisplay = inputs_display
 
-        self.ui_screen: Layout = Layout()
-        self.ui_screen.split_row(
+        self.ui_layout: Layout = Layout()
+        self.ui_layout.split_row(
             Layout(name="telemetry", size=63),
             Layout(name="cli", size=52)
         )
 
-        self.ui_screen["cli"].split_column(
+        self.ui_layout["cli"].split_column(
             Layout(name="commands", size=21),
             Layout(name="inputs", size=3)
         )
 
-        self.ui_screen["telemetry"].update(self.telemetry_table)
-        self.ui_screen["cli"]["commands"].update(self.commands_display)
-        self.ui_screen["cli"]["inputs"].update(self.inputs_display)
+        self.ui_layout["telemetry"].update(self.telemetry_table)
+        self.ui_layout["cli"]["commands"].update(self.commands_display)
+        self.ui_layout["cli"]["inputs"].update(self.inputs_display)
+
+        self.ui_screen: Align = Align(
+            self.ui_layout,
+            align="center"
+        )
 
     def update_ui(self) -> None:
         self.telemetry_table.refresh()
