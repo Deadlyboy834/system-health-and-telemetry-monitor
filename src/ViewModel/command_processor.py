@@ -59,16 +59,10 @@ class CommandProcessor:
     def update_config(self, value: str):
         section = CONFIG_DICT
 
-        print(value)
-        print(self.current_path)
-
         for path in self.current_path[:-1]:
             section = section[path]
 
         value_type = type(section[self.current_path[-1]])
-
-        print(value_type)
-        print(value_type("1"))
 
         try:
             section[self.current_path[-1]] = value_type(value)

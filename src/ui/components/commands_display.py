@@ -51,7 +51,7 @@ class CommandDisplay(DynamicRenderable):
         try:
             keys = [
                key for key in current_dict.keys()
-               if key != "log_initialized"
+               if key != "logs_initialized"
             ]
 
             for index, raw_label in enumerate[str](keys, start=0):
