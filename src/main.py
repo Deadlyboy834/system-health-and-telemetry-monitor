@@ -3,6 +3,7 @@ from time import sleep
 from rich.live import Live
 
 from src.config import CONFIG_DICT
+from src.input.input_processor import InputProcessor
 from src.telemetry.system_telemetry_manager import TelemetryManager
 from src.telemetry.system_telemetry_scheduler import TelemetryScheduler
 from src.ui.components.commands_display import CommandDisplay
@@ -23,7 +24,10 @@ class Application:
 
         self.telemetry_table: TelemetryTable = TelemetryTable(self.telemetry_manager)
         self.commands_display: CommandDisplay = CommandDisplay()
-        self.input_display: InputDisplay = InputDisplay(self.commands_display.navigate)
+
+        self.inputs_processor: InputProcessor = InputProcessor(self.commands_display.navigate)
+        # self.current_string: str = self.inputs_processor.current_string
+        self.input_display: InputDisplay = InputDisplay(self.inputs_processor.get_current_string)
 
         self.ui_manager: UIManager = UIManager(
             telemetry_table=self.telemetry_table,
@@ -33,7 +37,7 @@ class Application:
 
     def start(self) -> None:
         self.scheduler.start()
-        self.input_display.start()
+        self.inputs_processor.start()
 
         with Live(
             self.ui_manager.ui_screen,

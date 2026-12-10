@@ -1,10 +1,15 @@
+import threading
 from collections.abc import Callable
+from threading import Thread
 
-from src.ui.input.keyboard_input import KeyboardInput
+from src.input.keyboard_input import KeyboardInput
 
 
 class InputProcessor:
     def __init__(self, update_commands_function: Callable[[str | None], None]):
+        self.input_thread: Thread
+        self.input_thread_is_running: bool
+
         self.keyboard_input: KeyboardInput = KeyboardInput()
 
         self.current_input: str = ""
@@ -22,7 +27,6 @@ class InputProcessor:
             string = string[2:].strip()
             return None if string == "" else string
 
-
         while True:
             self.keyboard_input.capture_keyboard_input()
             update_current_input()
@@ -37,3 +41,23 @@ class InputProcessor:
                 self.current_string += self.current_input
 
             self.current_input = ""
+
+    def get_current_string(self) -> str:
+        return self.current_string
+
+    def start(self) -> None:
+        self.input_thread_is_running = True
+
+        self.input_thread: Thread = threading.Thread(
+            target=self.update_string,
+            daemon=True,
+            name="input"
+        )
+
+        self.input_thread.start()
+
+    def stop(self) -> None:
+        self.input_thread_is_running = False
+
+        if self.input_thread:
+            self.input_thread.join()
