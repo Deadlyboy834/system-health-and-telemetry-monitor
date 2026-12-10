@@ -2,7 +2,7 @@ from time import sleep
 
 from rich.live import Live
 
-from src.config import TelemetryConfig
+from src.config import CONFIG_DICT
 from src.telemetry.system_telemetry_manager import TelemetryManager
 from src.telemetry.system_telemetry_scheduler import TelemetryScheduler
 from src.ui.components.commands_display import CommandDisplay
@@ -10,14 +10,14 @@ from src.ui.components.input_display import InputDisplay
 from src.ui.components.telemetry_table import TelemetryTable
 from src.ui.ui_manager import UIManager
 
-#
-def main():
+
+def main() -> None:
     app = Application()
     app.start()
 
 
 class Application:
-    def __init__(self):
+    def __init__(self) -> None:
         self.telemetry_manager: TelemetryManager = TelemetryManager()
         self.scheduler: TelemetryScheduler = TelemetryScheduler(self.telemetry_manager)
 
@@ -31,11 +31,14 @@ class Application:
             inputs_display=self.input_display
         )
 
-    def start(self):
+    def start(self) -> None:
         self.scheduler.start()
         self.input_display.start()
 
-        with Live(self.ui_manager.ui_screen, refresh_per_second=TelemetryConfig.UI_REFRESH_RATE):
+        with Live(
+            self.ui_manager.ui_screen,
+            refresh_per_second=CONFIG_DICT["telemetry"]["ui_refresh_frequency"]
+        ):
             while True:
                 self.ui_manager.update_ui()
                 sleep(0.1)

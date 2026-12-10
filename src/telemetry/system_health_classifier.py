@@ -1,12 +1,16 @@
-def get_raw_status_number(cpu: float | int, ram: float | int, disk: float | int) -> int | float:
-    import src.utils.math_models as m
+from math import floor
 
-    cpu_gain: float | int
-    ram_gain: float | int
-    disk_gain: float | int
-    raw_status_sum: float | int
+import src.utils.math_models as m
 
-    # TODO: Use values from config.py instead of magic numbers
+from src.config import CONFIG_DICT
+
+
+def get_raw_status_number(
+    cpu: float | int,
+    ram: float | int,
+    disk: float | int
+) -> float | int:
+
     def normalize_cpu() -> float | int:
         return m.exponential(cpu, a=350, k=3) / 100
 
@@ -22,17 +26,15 @@ def get_raw_status_number(cpu: float | int, ram: float | int, disk: float | int)
 
     return cpu_gain + ram_gain + disk_gain
 
+
 def classify(raw_status_number: float | int) -> str:
-    from math import floor
-    from src.config import ResourceUsageLevels
-
     raw_status_sum = floor(raw_status_number)
+    levels = CONFIG_DICT["resource_usage_levels"]
 
-    # TODO: Use values from CONFIG instead of magic numbers like 6 or 3
     return (
-        ResourceUsageLevels.CRITICAL
+        levels["critical"]
         if raw_status_sum >= 6
-        else ResourceUsageLevels.WARNING
+        else levels["warning"]
         if raw_status_sum >= 3
-        else ResourceUsageLevels.NORMAL
+        else levels["normal"]
     )

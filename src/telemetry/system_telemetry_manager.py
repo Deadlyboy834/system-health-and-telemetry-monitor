@@ -1,17 +1,20 @@
+import logging
 import platform
 import socket
 import time
 from dataclasses import dataclass, field, asdict
 from datetime import timedelta, datetime
 from typing import Any, Callable
-from venv import logger
-
-from src.config import TelemetryConfig
-from src.telemetry.system_health_classifier import classify, get_raw_status_number
-from src.utils.file_io import update_logs
 
 import psutil
 from psutil._ntuples import svmem
+
+from src.config import CONFIG_DICT
+from src.telemetry.system_health_classifier import classify, get_raw_status_number
+from src.utils.file_io import initialize_logs_headers, update_logs
+
+
+logger = logging.getLogger(__name__)
 
 @dataclass
 class TelemetryStructure:
@@ -28,13 +31,20 @@ class TelemetryStructure:
     system_status: str = field(init=False)
     timestamp: datetime | None = field(init=False)
 
-    from src.utils.file_io import initialize_logs_headers
-    initialize_logs_headers(TelemetryConfig.LOGS_HEADERS)
-
 
 class TelemetryManager:
     def __init__(self):
         self.current_system_telemetry: TelemetryStructure | None = None
+        initialize_logs_headers(self.get_log_headers())
+
+    @staticmethod
+    def get_log_headers() -> list[str]:
+        fields = CONFIG_DICT["telemetry"]["fields"]
+
+        return [
+            key for key, values in fields.items()
+            if values["log"]
+        ]
 
     def update_telemetry(self) -> None:
         self.current_system_telemetry = self.get_updated_telemetry()
@@ -79,7 +89,7 @@ class TelemetryManager:
 
         telemetry_data.cpu_usage_percentage = safe_get(
             psutil.cpu_percent,
-            TelemetryConfig.DATA_REFRESH_RATE
+            CONFIG_DICT["telemetry"]["update_frequency"]
         )
         telemetry_data.ram_usage_percentage = safe_get(lambda: virtual_memory.percent)
         telemetry_data.disk_usage_percentage = safe_get(lambda: disk_usage_info[0])
@@ -111,7 +121,7 @@ class TelemetryManager:
             return
 
         data = asdict(self.current_system_telemetry)
-        headers = list(TelemetryConfig.LOGS_HEADERS)
+        headers = list[str](self.get_log_headers())
 
         new_log_entry = {
             key: value

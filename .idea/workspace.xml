@@ -4,8 +4,13 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Commands display now handles fields editing">
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Merged NewArchitecture -&gt; Main">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/telemetry/system_health_classifier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/telemetry/system_health_classifier.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/telemetry/system_telemetry_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/telemetry/system_telemetry_manager.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/telemetry/system_telemetry_scheduler.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/telemetry/system_telemetry_scheduler.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ui/input/keyboard_input.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ui/input/keyboard_input.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,61 +47,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2705515944390888" />
-      <entry key="MS500" value="3.7442170454505384" />
-      <entry key="S2" value="6.0379666125636255" />
-      <entry key="S5" value="7.459692747717992" />
-      <entry key="S10" value="8.993840501884026" />
-      <entry key="S30" value="15.030461724027532" />
-      <entry key="S60" value="19.775322475812157" />
-      <entry key="M2" value="23.93004478884139" />
-      <entry key="M5" value="33.25843934077583" />
-      <entry key="M10" value="52.570254926832" />
-      <entry key="M15" value="75.57752117729717" />
-      <entry key="M30" value="148.12726886142514" />
-      <entry key="H1" value="282.6453591831459" />
-      <entry key="H2" value="540.8186299951232" />
-      <entry key="H4" value="1091.2029423530273" />
-      <entry key="D1" value="4323.691014617817" />
-      <entry key="W1" value="6313.85503628627" />
+      <entry key="MS100" value="1.0000047535596308" />
+      <entry key="MS500" value="1.149013237927515" />
+      <entry key="S2" value="2.758678639365673" />
+      <entry key="S5" value="5.68267056140071" />
+      <entry key="S10" value="9.060558719025282" />
+      <entry key="S30" value="17.214872891446124" />
+      <entry key="S60" value="23.178573288359093" />
+      <entry key="M2" value="28.3324362485686" />
+      <entry key="M5" value="38.37000280004758" />
+      <entry key="M10" value="57.87583100412118" />
+      <entry key="M15" value="80.91666028300048" />
+      <entry key="M30" value="153.48496738557424" />
+      <entry key="H1" value="288.0350776952041" />
+      <entry key="H2" value="546.2360494581623" />
+      <entry key="H4" value="1096.6159399827955" />
+      <entry key="D1" value="4329.303710559781" />
+      <entry key="W1" value="6319.774245985898" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.5959966322704722E-82" />
-      <entry key="S5" value="2.715039266149785E-33" />
-      <entry key="S10" value="8.416477987115018E-17" />
-      <entry key="S30" value="9.380321792063445E-6" />
-      <entry key="S60" value="0.006700370300930465" />
-      <entry key="M2" value="0.23184888236081247" />
-      <entry key="M5" value="2.5470093427436953" />
-      <entry key="M10" value="7.091901965250658" />
-      <entry key="M15" value="11.703601760461124" />
-      <entry key="M30" value="26.162745293904635" />
-      <entry key="H1" value="57.098664527787605" />
-      <entry key="H2" value="118.74687605336268" />
-      <entry key="H4" value="234.08134502453325" />
-      <entry key="D1" value="803.6821533284957" />
-      <entry key="W1" value="1134.997972695062" />
+      <entry key="S2" value="3.334137950016478E-84" />
+      <entry key="S5" value="5.777723477428153E-34" />
+      <entry key="S10" value="3.882582661043515E-17" />
+      <entry key="S30" value="7.247938674197997E-6" />
+      <entry key="S60" value="0.005889754483480385" />
+      <entry key="M2" value="0.21737229964959998" />
+      <entry key="M5" value="2.4821625297754664" />
+      <entry key="M10" value="7.0010400513347735" />
+      <entry key="M15" value="11.603422199925982" />
+      <entry key="M30" value="26.05053175438904" />
+      <entry key="H1" value="56.97608319679106" />
+      <entry key="H2" value="118.61934267719707" />
+      <entry key="H4" value="233.95561033129476" />
+      <entry key="D1" value="803.6101887781206" />
+      <entry key="W1" value="1134.9834533173027" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.229515368041281" />
-      <entry key="MS500" value="3.6895939857738225" />
-      <entry key="S2" value="6.0153675444437305" />
-      <entry key="S5" value="7.4485662914573965" />
-      <entry key="S10" value="8.986696574030544" />
-      <entry key="S30" value="15.024928674485507" />
-      <entry key="S60" value="19.777739203617966" />
-      <entry key="M2" value="24.15693666253893" />
-      <entry key="M5" value="35.792874127058354" />
-      <entry key="M10" value="59.64215403451757" />
-      <entry key="M15" value="87.25664282675153" />
-      <entry key="M30" value="174.25954770280805" />
-      <entry key="H1" value="339.71000504016" />
-      <entry key="H2" value="659.5295260169528" />
-      <entry key="H4" value="1325.247265245404" />
-      <entry key="D1" value="5127.350510519308" />
-      <entry key="W1" value="7448.848390840717" />
+      <entry key="MS100" value="0.9794249443519543" />
+      <entry key="MS500" value="1.1440645703665233" />
+      <entry key="S2" value="2.7547561318050255" />
+      <entry key="S5" value="5.678018726861742" />
+      <entry key="S10" value="9.055867917231566" />
+      <entry key="S30" value="17.210061248993892" />
+      <entry key="S60" value="23.180419388160814" />
+      <entry key="M2" value="28.545019321007068" />
+      <entry key="M5" value="40.839853589906944" />
+      <entry key="M10" value="64.85709570265621" />
+      <entry key="M15" value="92.49579270876809" />
+      <entry key="M30" value="179.50515374480477" />
+      <entry key="H1" value="344.9772104431301" />
+      <entry key="H2" value="664.8194483401378" />
+      <entry key="H4" value="1330.5345468648468" />
+      <entry key="D1" value="5132.8912437391655" />
+      <entry key="W1" value="7454.753081193014" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -120,7 +125,7 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;NewArchitecture&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -490,7 +495,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796834963222</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="Merged NewArchitecture -&gt; Main">
+      <option name="closed" value="true" />
+      <created>1796835322895</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1796835322895</updated>
+    </task>
+    <option name="localTasksCounter" value="38" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -520,7 +533,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fixed &amp; finished logging capabilities" />
     <MESSAGE value="Added a system status classifier. Still needs thresholds &amp; weights tuning and choose which models to use" />
     <MESSAGE value="Completed System Status classifier" />
     <MESSAGE value="Restructured classifier module to fit telemetry &amp; cli modules" />
@@ -545,7 +557,8 @@
     <MESSAGE value="Refactored to allow inputs into input display&#10;&#10;InputProcessor now acts as a middleman between InputDisplay and KeyboardInput. Moved modules to better fit conventions." />
     <MESSAGE value="Commands display working" />
     <MESSAGE value="Commands display now handles fields editing" />
-    <option name="LAST_COMMIT_MESSAGE" value="Commands display now handles fields editing" />
+    <MESSAGE value="Merged NewArchitecture -&gt; Main" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merged NewArchitecture -&gt; Main" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796221632570" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
