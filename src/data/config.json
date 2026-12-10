@@ -4,13 +4,11 @@
         "warning": 2,
         "critical": 3
     },
-
     "resource_usage_levels": {
         "normal": "NORMAL",
         "warning": "WARNING",
         "critical": "CRITICAL"
     },
-
     "telemetry": {
         "update_frequency": 1,
         "ui_refresh_frequency": 20,
@@ -78,7 +76,6 @@
         },
         "logs_initialized": false
     },
-
     "input": {
         "cursor_refresh_rate": 0.1
     }

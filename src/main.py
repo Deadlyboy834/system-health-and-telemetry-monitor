@@ -13,6 +13,7 @@ from src.ui.components.commands_display import CommandDisplay
 from src.ui.components.input_display import InputDisplay
 from src.ui.components.telemetry_table import TelemetryTable
 from src.ui.ui_manager import UIManager
+from src.utils.file_io import update_config
 
 
 def main() -> None:
@@ -61,6 +62,7 @@ class Application:
                     self.ui_manager.update_ui()
                     sleep(0.1)
             finally:
+                update_config(CONFIG_DICT)
                 self.inputs_processor.stop()
                 self.scheduler.stop()
                 raise SystemExit(0)

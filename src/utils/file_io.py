@@ -27,10 +27,19 @@ def get_logs() -> list[dict[str, Any]]:
         return list[dict[str | Any, str | Any]](reader)
 
 def initialize_logs_headers(headers: Collection[str]) -> None:
-    with LOGS.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter[str](file, fieldnames=headers)
-        writer.writeheader()
+    if not _has_headers():
+        with LOGS.open("w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter[str](file, fieldnames=headers)
+            writer.writeheader()
 
 def update_logs(data: dict[str, Any], headers: Collection[str]) -> None:
     with LOGS.open("a", newline="", encoding="utf-8") as file:
         csv.DictWriter[str](file, fieldnames=headers).writerow(data)
+
+def _has_headers() -> bool:
+    path: Path = LOGS
+
+    with path.open(mode="r", newline="", encoding="utf-8") as file:
+        reader = csv.DictReader[str](file)
+
+        return reader.fieldnames is not None
