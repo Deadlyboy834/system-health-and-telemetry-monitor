@@ -2,8 +2,9 @@ from time import sleep
 
 from rich.live import Live
 
+from src.ViewModel.command_processor import CommandProcessor
 from src.config import CONFIG_DICT
-from src.input.input_processor import InputProcessor
+from src.ViewModel.input.input_processor import InputProcessor
 from src.telemetry.system_telemetry_manager import TelemetryManager
 from src.telemetry.system_telemetry_scheduler import TelemetryScheduler
 from src.ui.components.commands_display import CommandDisplay
@@ -22,11 +23,19 @@ class Application:
         self.telemetry_manager: TelemetryManager = TelemetryManager()
         self.scheduler: TelemetryScheduler = TelemetryScheduler(self.telemetry_manager)
 
-        self.telemetry_table: TelemetryTable = TelemetryTable(self.telemetry_manager)
-        self.commands_display: CommandDisplay = CommandDisplay()
+        self.commands_processor: CommandProcessor = CommandProcessor()
+        self.inputs_processor: InputProcessor = InputProcessor(
+            self.commands_processor.navigate,
+            self.commands_processor.is_at_root,
+            self.commands_processor.update_config
+        )
 
-        self.inputs_processor: InputProcessor = InputProcessor(self.commands_display.navigate)
-        # self.current_string: str = self.inputs_processor.current_string
+        self.telemetry_table: TelemetryTable = TelemetryTable(self.telemetry_manager)
+        self.commands_display: CommandDisplay = CommandDisplay(
+            self.commands_processor.get_lastest_path_entry,
+            self.commands_processor.get_current_dict,
+            self.commands_processor.update_raw_dict
+        )
         self.input_display: InputDisplay = InputDisplay(self.inputs_processor.get_current_string)
 
         self.ui_manager: UIManager = UIManager(

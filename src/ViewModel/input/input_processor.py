@@ -1,12 +1,18 @@
 import threading
 from collections.abc import Callable
 from threading import Thread
+from typing import Any
 
-from src.input.keyboard_input import KeyboardInput
+from src.ViewModel.input.keyboard_input import KeyboardInput
 
 
 class InputProcessor:
-    def __init__(self, update_commands_function: Callable[[str | None], None]):
+    def __init__(
+            self,
+            update_commands_function: Callable[[str | None], None],
+            is_at_root: Callable[[], bool],
+            update_config: Callable[[Any], None]
+    ):
         self.input_thread: Thread
         self.input_thread_is_running: bool
 
@@ -17,6 +23,8 @@ class InputProcessor:
         self.cached_char: str = ""
 
         self.update_commands = update_commands_function
+        self.is_at_root = is_at_root
+        self.update_config = update_config
 
     def update_string(self):
         def update_current_input() -> None:
@@ -31,9 +39,15 @@ class InputProcessor:
             self.keyboard_input.capture_keyboard_input()
             update_current_input()
             current_string_length = len(self.current_string)
+            normalized_string: str | None = normalize_input(self.current_string)
 
             if self.current_input == "\r":
-                self.update_commands(normalize_input(self.current_string))
+                if not self.is_at_root() or normalized_string is None:
+                    self.update_commands(normalize_input(self.current_string))
+                else:
+                    self.update_config(normalized_string)
+                    self.update_commands(None)
+
                 self.current_string = "> "
             elif self.current_input == "\x08":
                 self.current_string = self.current_string[:-1] if self.current_string != "> " else self.current_string
