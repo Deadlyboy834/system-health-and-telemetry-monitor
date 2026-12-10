@@ -1,3 +1,5 @@
+from threading import Event
+
 from time import sleep
 
 from rich.live import Live
@@ -22,12 +24,14 @@ class Application:
     def __init__(self) -> None:
         self.telemetry_manager: TelemetryManager = TelemetryManager()
         self.scheduler: TelemetryScheduler = TelemetryScheduler(self.telemetry_manager)
+        self.shutdown_event: Event = Event()
 
         self.commands_processor: CommandProcessor = CommandProcessor()
         self.inputs_processor: InputProcessor = InputProcessor(
             self.commands_processor.navigate,
             self.commands_processor.is_at_root,
-            self.commands_processor.update_config
+            self.commands_processor.update_config,
+            self.shutdown_event
         )
 
         self.telemetry_table: TelemetryTable = TelemetryTable(self.telemetry_manager)
@@ -52,9 +56,14 @@ class Application:
             self.ui_manager.ui_screen,
             refresh_per_second=CONFIG_DICT["telemetry"]["ui_refresh_frequency"]
         ):
-            while True:
-                self.ui_manager.update_ui()
-                sleep(0.1)
+            try:
+                while not self.shutdown_event.is_set():
+                    self.ui_manager.update_ui()
+                    sleep(0.1)
+            finally:
+                self.inputs_processor.stop()
+                self.scheduler.stop()
+                raise SystemExit(0)
 
 if __name__ == "__main__":
     main()

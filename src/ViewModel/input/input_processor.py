@@ -1,6 +1,7 @@
+import sys
 import threading
 from collections.abc import Callable
-from threading import Thread
+from threading import Thread, Event
 from typing import Any
 
 from src.ViewModel.input.keyboard_input import KeyboardInput
@@ -11,7 +12,8 @@ class InputProcessor:
             self,
             update_commands_function: Callable[[str | None], None],
             is_at_root: Callable[[], bool],
-            update_config: Callable[[Any], None]
+            update_config: Callable[[Any], None],
+            shutdown_event: Event
     ):
         self.input_thread: Thread
         self.input_thread_is_running: bool
@@ -25,6 +27,8 @@ class InputProcessor:
         self.update_commands = update_commands_function
         self.is_at_root = is_at_root
         self.update_config = update_config
+
+        self.shutdown_event = shutdown_event
 
     def update_string(self):
         def update_current_input() -> None:
@@ -41,7 +45,9 @@ class InputProcessor:
             current_string_length = len(self.current_string)
             normalized_string: str | None = normalize_input(self.current_string)
 
-            if self.current_input == "\r":
+            if normalized_string == "exit":
+                self.shutdown_event.set()
+            elif self.current_input == "\r":
                 if not self.is_at_root() or normalized_string is None:
                     self.update_commands(normalize_input(self.current_string))
                 else:
@@ -70,8 +76,6 @@ class InputProcessor:
 
         self.input_thread.start()
 
-    def stop(self) -> None:
-        self.input_thread_is_running = False
-
-        if self.input_thread:
-            self.input_thread.join()
+    @staticmethod
+    def stop() -> None:
+        sys.exit()

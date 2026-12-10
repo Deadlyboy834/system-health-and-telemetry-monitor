@@ -34,6 +34,7 @@ class TelemetryScheduler:
 
     def stop(self):
         self.stop_event.set()
+        print("Scheduler is stopped")
 
         if self.thread is not None:
             self.thread.join()
