@@ -112,6 +112,9 @@ def get_logs() -> list[dict[str, Any]]:
         reader = csv.DictReader[str](file)
         return list[dict[str | Any, str | Any]](reader)
 
+def initialize_logs() -> None:
+    LOGS.touch(exist_ok=True)
+
 def initialize_logs_headers(headers: Collection[str]) -> None:
     if not _has_headers():
         with LOGS.open("w", newline="", encoding="utf-8") as file:

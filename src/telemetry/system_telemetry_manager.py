@@ -11,7 +11,7 @@ from psutil._ntuples import svmem
 
 from src.config import CONFIG_DICT
 from src.telemetry.system_health_classifier import classify, get_raw_status_number
-from src.utils.file_io import initialize_logs_headers, update_logs
+from src.utils.file_io import initialize_logs_headers, update_logs, initialize_logs
 
 
 logger = logging.getLogger(__name__)
@@ -35,6 +35,7 @@ class TelemetryStructure:
 class TelemetryManager:
     def __init__(self):
         self.current_system_telemetry: TelemetryStructure | None = None
+        initialize_logs()
         initialize_logs_headers(self.get_log_headers())
 
     @staticmethod
