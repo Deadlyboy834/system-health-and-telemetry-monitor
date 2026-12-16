@@ -1,14 +1,10 @@
 # System Health & Telemetry Monitor
 
----
-
 System health and Telemetry Monitor is a Python program for collecting, managing, and viewing telemetric data of any 
 given **Windows** computer (other operating systems are currently not supported).  
 The CLI makes it easy to configure which telemetry should be displayed, logged, or labeled. 
 
 ## Installation
-
----
 
 1. In the releases' [tab](https://github.com/Deadlyboy834/system-health-and-telemetry-monitor/releases/tag/1.0.0), 
 download "SystemHealthMonitor.zip" and extract it to the desired folder (this will be where the program will live 
@@ -16,10 +12,20 @@ forever, so choose carefully).
 2. Doubleclick "SystemHealthMonitor.exe" to start the app and authorizes it through UAC if necessary. 
 3. (Optional) create a desktop or start menu shortcut. You are done!
 
+> *Note: Docker is not supported*
+
+### Versions
+
+**IMPORTANT NOTE:** these **exact** components may **NOT** be necessary for the application to work correctly
+
+- **Operating System (OS)**: Windows 11 (Tested on Windows 11 Education, 25H2, Build 26200.10251) 
+- **Python:** (`3.14.5`)
+- **PyInstaller:** (`6.22.3`) - Packaging project into one .exe file
+- **psutil:** (`7.2.2`) - Collect telemetry from Windows' computer
+- **Rich:** (`15.0.0`) - Formatting terminal output
+
 
 ## Usage Guide
-
----
 
 ### Commands
 
@@ -48,6 +54,8 @@ forever, so choose carefully).
 
 - Navigate to the .exe folder, then data, and open data_telemetry.csv  
 - The logs are organized in ascending order (latest entry last)
+- Logs are **never** deleted automatically
+- Delete old logs by opening them using **notepad** or **Excel**
 
 ### Configuration
 

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AgentSessionsTreeProjectOrder">{}</component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Excluding config.json">
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Finished README.md">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils/paths.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/paths.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,61 +45,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000291609172" />
-      <entry key="MS500" value="1.0551920094836444" />
-      <entry key="S2" value="2.5836582154587626" />
-      <entry key="S5" value="5.478818680670972" />
-      <entry key="S10" value="9.41615597336994" />
-      <entry key="S30" value="20.51450294757641" />
-      <entry key="S60" value="32.10235868742776" />
-      <entry key="M2" value="49.775707896115925" />
-      <entry key="M5" value="90.53523582612237" />
-      <entry key="M10" value="141.10356081349525" />
-      <entry key="M15" value="184.14857359008192" />
-      <entry key="M30" value="294.23578654187855" />
-      <entry key="H1" value="463.42333691602767" />
-      <entry key="H2" value="762.587279230716" />
-      <entry key="H4" value="1341.548851115963" />
-      <entry key="D1" value="5036.691231178402" />
-      <entry key="W1" value="7748.8230596079375" />
+      <entry key="MS100" value="1.000117097670817" />
+      <entry key="MS500" value="1.1645367164750209" />
+      <entry key="S2" value="1.831932808749912" />
+      <entry key="S5" value="3.062227580432031" />
+      <entry key="S10" value="5.512760462851893" />
+      <entry key="S30" value="10.856413019302213" />
+      <entry key="S60" value="15.417626937000227" />
+      <entry key="M2" value="25.490571690400266" />
+      <entry key="M5" value="59.90131272273632" />
+      <entry key="M10" value="122.06173331018316" />
+      <entry key="M15" value="181.00112042767134" />
+      <entry key="M30" value="327.70562358152347" />
+      <entry key="H1" value="538.7767592187149" />
+      <entry key="H2" value="869.8506641253227" />
+      <entry key="H4" value="1468.1596161351765" />
+      <entry key="D1" value="5209.171959124294" />
+      <entry key="W1" value="7976.367022698283" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="6.697075573549329E-301" />
-      <entry key="S5" value="1.614415848267005E-120" />
-      <entry key="S10" value="2.4080965186611074E-60" />
-      <entry key="S30" value="3.6766793920674065E-20" />
-      <entry key="S60" value="4.2454410690882483E-10" />
-      <entry key="M2" value="4.595409878696697E-5" />
-      <entry key="M5" value="0.04830999837642101" />
-      <entry key="M10" value="0.4914262793832937" />
-      <entry key="M15" value="1.0652116658598687" />
-      <entry key="M30" value="2.4656740670829125" />
-      <entry key="H1" value="7.987179145265467" />
-      <entry key="H2" value="38.47488538057274" />
-      <entry key="H4" value="133.37091117973804" />
-      <entry key="D1" value="788.6495821811801" />
-      <entry key="W1" value="1250.9903089694844" />
+      <entry key="MS500" value="1.8756076173128644E-148" />
+      <entry key="S2" value="1.1702684505117792E-37" />
+      <entry key="S5" value="1.6877736364429967E-15" />
+      <entry key="S10" value="4.1082522274599874E-8" />
+      <entry key="S30" value="0.003450534515627533" />
+      <entry key="S60" value="0.05884471542799889" />
+      <entry key="M2" value="0.25674893446899666" />
+      <entry key="M5" value="0.8459819524358422" />
+      <entry key="M10" value="1.566371901344328" />
+      <entry key="M15" value="2.148065865674108" />
+      <entry key="M30" value="3.6233881223238957" />
+      <entry key="H1" value="8.392411892310683" />
+      <entry key="H2" value="35.44066282992785" />
+      <entry key="H4" value="125.71584961206918" />
+      <entry key="D1" value="780.8628773316523" />
+      <entry key="W1" value="1251.5328688639638" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9592641474903152" />
-      <entry key="MS500" value="1.046493214593939" />
-      <entry key="S2" value="2.578468548447399" />
-      <entry key="S5" value="5.474296925653711" />
-      <entry key="S10" value="9.412150039932538" />
-      <entry key="S30" value="20.511566551582643" />
-      <entry key="S60" value="32.10004587654424" />
-      <entry key="M2" value="49.773922236834046" />
-      <entry key="M5" value="90.58197909125168" />
-      <entry key="M10" value="141.5928629793083" />
-      <entry key="M15" value="185.21131820372273" />
-      <entry key="M30" value="296.6988359721255" />
-      <entry key="H1" value="471.4059227767402" />
-      <entry key="H2" value="801.0506210752276" />
-      <entry key="H4" value="1474.8991312313615" />
-      <entry key="D1" value="5825.3189667616525" />
-      <entry key="W1" value="8999.808347332217" />
+      <entry key="MS100" value="0.9396343009047144" />
+      <entry key="MS500" value="1.1505499507963177" />
+      <entry key="S2" value="1.8268543961586312" />
+      <entry key="S5" value="3.058911567691061" />
+      <entry key="S10" value="5.509746374321199" />
+      <entry key="S30" value="10.857649686049715" />
+      <entry key="S60" value="15.473099257129027" />
+      <entry key="M2" value="25.74189195729935" />
+      <entry key="M5" value="60.740857704574566" />
+      <entry key="M10" value="123.62220447447385" />
+      <entry key="M15" value="183.14384893103994" />
+      <entry key="M30" value="331.32466368100495" />
+      <entry key="H1" value="547.164163002299" />
+      <entry key="H2" value="905.2806264928689" />
+      <entry key="H4" value="1593.8559961063434" />
+      <entry key="D1" value="5990.013207156304" />
+      <entry key="W1" value="9227.894868531606" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -573,7 +573,23 @@
       <option name="project" value="LOCAL" />
       <updated>1797000028582</updated>
     </task>
-    <option name="localTasksCounter" value="47" />
+    <task id="LOCAL-00047" summary="Fixed LOGS saving and CONFIG saving paths not working">
+      <option name="closed" value="true" />
+      <created>1797352068298</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1797352068298</updated>
+    </task>
+    <task id="LOCAL-00048" summary="Finished README.md">
+      <option name="closed" value="true" />
+      <created>1797352113244</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1797352113244</updated>
+    </task>
+    <option name="localTasksCounter" value="49" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -603,8 +619,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Implemented new thread &amp; Layout in order to get inputs from the user (not working yet)" />
-    <MESSAGE value="Getting Command List is semi-functional. Stills need to beautify &amp; dynamic printing" />
     <MESSAGE value="Rearranged Layouts to polish UI. Commands List functionality Finished" />
     <MESSAGE value="Transferred Telemetry Table logic to a dedicated module" />
     <MESSAGE value="Added DynamicRenderable.py to auto-update Live when underlying ui component changes" />
@@ -628,7 +642,9 @@
     <MESSAGE value="Center-aligned app" />
     <MESSAGE value="Fixed config files not generating automatically upon initialization" />
     <MESSAGE value="Fixed logs not initializing automatically" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed logs not initializing automatically" />
+    <MESSAGE value="Fixed LOGS saving and CONFIG saving paths not working" />
+    <MESSAGE value="Finished README.md" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finished README.md" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796221632570" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
