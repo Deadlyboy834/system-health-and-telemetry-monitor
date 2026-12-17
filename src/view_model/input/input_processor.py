@@ -4,7 +4,7 @@ from collections.abc import Callable
 from threading import Thread, Event
 from typing import Any
 
-from src.ViewModel.input.keyboard_input import KeyboardInput
+from src.view_model.input.keyboard_input import KeyboardInput
 
 
 class InputProcessor:

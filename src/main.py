@@ -4,9 +4,9 @@ from time import sleep
 
 from rich.live import Live
 
-from src.ViewModel.command_processor import CommandProcessor
+from src.view_model.command_processor import CommandProcessor
 from src.config import CONFIG_DICT
-from src.ViewModel.input.input_processor import InputProcessor
+from src.view_model.input.input_processor import InputProcessor
 from src.telemetry.system_telemetry_manager import TelemetryManager
 from src.telemetry.system_telemetry_scheduler import TelemetryScheduler
 from src.ui.components.commands_display import CommandDisplay
