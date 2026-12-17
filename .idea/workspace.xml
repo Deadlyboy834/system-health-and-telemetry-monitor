@@ -5,16 +5,11 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Finished README.md">
-      <change afterPath="$PROJECT_DIR$/src/view_model/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/view_model/input/__init__.py" afterDir="false" />
+    <list default="true" id="1bce4803-2116-4155-9d82-e3bab4801bd5" name="Changes" comment="Renamed ViewModel package">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/SystemHealthMonitor.spec" beforeDir="false" afterPath="$PROJECT_DIR$/SystemHealthMonitor.spec" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ViewModel/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/.dockerignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ViewModel/command_processor.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/view_model/command_processor.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ViewModel/input/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ViewModel/input/input_processor.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/view_model/input/input_processor.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ViewModel/input/keyboard_input.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/view_model/input/keyboard_input.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,61 +47,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.7977085508549941" />
-      <entry key="MS500" value="2.607346934795093" />
-      <entry key="S2" value="2.8902900497536845" />
-      <entry key="S5" value="2.955093009314247" />
-      <entry key="S10" value="2.9773736816271805" />
-      <entry key="S30" value="3.0185829453319695" />
-      <entry key="S60" value="3.3556853798981368" />
-      <entry key="M2" value="4.855497989949516" />
-      <entry key="M5" value="12.302132289998148" />
-      <entry key="M10" value="32.92509184456838" />
-      <entry key="M15" value="64.46830447395189" />
-      <entry key="M30" value="188.9853021719962" />
-      <entry key="H1" value="429.63281139569665" />
-      <entry key="H2" value="812.6779536756212" />
-      <entry key="H4" value="1454.1535739209592" />
-      <entry key="D1" value="5298.343237734265" />
-      <entry key="W1" value="8180.205745764934" />
+      <entry key="MS100" value="1.8647116610186691" />
+      <entry key="MS500" value="2.6799799823520205" />
+      <entry key="S2" value="2.914082261487476" />
+      <entry key="S5" value="2.96545960265914" />
+      <entry key="S10" value="3.015616940163664" />
+      <entry key="S30" value="3.9828996267512764" />
+      <entry key="S60" value="5.96197813699011" />
+      <entry key="M2" value="9.33202060116705" />
+      <entry key="M5" value="15.978421107131982" />
+      <entry key="M10" value="28.709615643303188" />
+      <entry key="M15" value="50.01944519464898" />
+      <entry key="M30" value="151.52050500588734" />
+      <entry key="H1" value="379.0305766275566" />
+      <entry key="H2" value="763.2684805531767" />
+      <entry key="H4" value="1410.9760083901238" />
+      <entry key="D1" value="5280.099377317707" />
+      <entry key="W1" value="8193.303296322556" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.5650977664506002E-219" />
-      <entry key="S2" value="1.989002678251504E-55" />
-      <entry key="S5" value="1.3166008985921937E-22" />
-      <entry key="S10" value="1.1474323067590394E-11" />
-      <entry key="S30" value="2.2560327201309873E-4" />
-      <entry key="S60" value="0.015568063608443976" />
-      <entry key="M2" value="0.1826885541219494" />
-      <entry key="M5" value="1.5886513432773943" />
-      <entry key="M10" value="4.145566598766594" />
-      <entry key="M15" value="6.036245112625379" />
-      <entry key="M30" value="9.585297051185563" />
-      <entry key="H1" value="14.866896479748647" />
-      <entry key="H2" value="37.11289852878216" />
-      <entry key="H4" value="118.78250211909578" />
-      <entry key="D1" value="772.3984877367694" />
-      <entry key="W1" value="1259.5697799215243" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.370617311809742E-198" />
+      <entry key="S5" value="8.911372148099314E-80" />
+      <entry key="S10" value="2.98519214592864E-40" />
+      <entry key="S30" value="6.684882832415907E-14" />
+      <entry key="S60" value="2.6798395985661645E-7" />
+      <entry key="M2" value="7.579637573797563E-4" />
+      <entry key="M5" value="0.17709383177707022" />
+      <entry key="M10" value="1.3841122640934023" />
+      <entry key="M15" value="2.905082567403749" />
+      <entry key="M30" value="6.649689748462219" />
+      <entry key="H1" value="12.382781816612587" />
+      <entry key="H2" value="33.87067298953397" />
+      <entry key="H4" value="113.47545823234105" />
+      <entry key="D1" value="766.5367731039978" />
+      <entry key="W1" value="1258.1997680983075" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.7698369799398443" />
-      <entry key="MS500" value="2.5947132298783044" />
-      <entry key="S2" value="2.88641634270715" />
-      <entry key="S5" value="2.953476334431766" />
-      <entry key="S10" value="2.9765537310691177" />
-      <entry key="S30" value="3.018524806975296" />
-      <entry key="S60" value="3.370883256884313" />
-      <entry key="M2" value="5.036457630168116" />
-      <entry key="M5" value="13.883447950730687" />
-      <entry key="M10" value="37.06044640646933" />
-      <entry key="M15" value="70.49434694792104" />
-      <entry key="M30" value="198.56208074342325" />
-      <entry key="H1" value="444.49256704635536" />
-      <entry key="H2" value="849.7806297044364" />
-      <entry key="H4" value="1572.9182410221135" />
-      <entry key="D1" value="6070.720451847535" />
-      <entry key="W1" value="9439.77048856175" />
+      <entry key="MS100" value="1.8011927363477245" />
+      <entry key="MS500" value="2.6614680083952713" />
+      <entry key="S2" value="2.909036914451553" />
+      <entry key="S5" value="2.9634048611099026" />
+      <entry key="S10" value="3.0145744878621294" />
+      <entry key="S30" value="3.98247429060639" />
+      <entry key="S60" value="5.961689895859678" />
+      <entry key="M2" value="9.332554722455738" />
+      <entry key="M5" value="16.154559057729905" />
+      <entry key="M10" value="30.090233352842514" />
+      <entry key="M15" value="52.919556427916305" />
+      <entry key="M30" value="158.164252134741" />
+      <entry key="H1" value="391.40739359034336" />
+      <entry key="H2" value="797.12981532111" />
+      <entry key="H4" value="1524.434424018653" />
+      <entry key="D1" value="6046.61503749844" />
+      <entry key="W1" value="9451.498032668387" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -596,7 +591,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797352113244</updated>
     </task>
-    <option name="localTasksCounter" value="49" />
+    <task id="LOCAL-00049" summary="Renamed ViewModel package">
+      <option name="closed" value="true" />
+      <created>1797521300015</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1797521300015</updated>
+    </task>
+    <option name="localTasksCounter" value="50" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -626,7 +629,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Rearranged Layouts to polish UI. Commands List functionality Finished" />
     <MESSAGE value="Transferred Telemetry Table logic to a dedicated module" />
     <MESSAGE value="Added DynamicRenderable.py to auto-update Live when underlying ui component changes" />
     <MESSAGE value="Wrapped system_telemetry_manager.py functions into SystemTelemetryManager class to cache the current information &amp; centralize getters &amp; updates &amp; logging. Still need to use Scheduler to update." />
@@ -651,7 +653,8 @@
     <MESSAGE value="Fixed logs not initializing automatically" />
     <MESSAGE value="Fixed LOGS saving and CONFIG saving paths not working" />
     <MESSAGE value="Finished README.md" />
-    <option name="LAST_COMMIT_MESSAGE" value="Finished README.md" />
+    <MESSAGE value="Renamed ViewModel package" />
+    <option name="LAST_COMMIT_MESSAGE" value="Renamed ViewModel package" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SystemHealth_TelemetryMonitor$main.coverage" NAME="main Coverage Results" MODIFIED="1796221632570" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
